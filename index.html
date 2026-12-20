@@ -1,0 +1,2282 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>镜中世界 · 希腊神话衍生小说</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6ebd7;background:#101e25;font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;user-select:none}
+[hidden]{display:none!important}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:6px 9px;border-radius:5px;white-space:nowrap}button:hover{background:#ffffff18}button:focus-visible{outline:2px solid #ffcd81}
+:root{--gold:#ffda97;--mint:#98e1d7;--dark:#13262deb;--line:#ffffff30}
+main{height:100dvh;min-height:430px;display:flex;flex-direction:column}header,footer,.row,nav,.spaced{display:flex;align-items:center;gap:12px}header,footer,.spaced{justify-content:space-between}
+header,footer{padding:10px 2.2vw;z-index:2;background:#0f2027}header{border-bottom:1px solid #d7b98180}footer{font-size:13px;gap:5px;flex-wrap:wrap;color:#bccbcd}nav{font-size:14px;gap:6px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:"Songti SC","STSong","SimSun",serif}h1{letter-spacing:.18em;font-size:21px;white-space:nowrap}h2{font-size:25px;letter-spacing:.08em}
+.mark{width:26px;height:32px;display:block}#title{border-left:1px solid #c5b38c61;padding-left:16px;color:var(--gold);font-size:15px;letter-spacing:.11em}
+.primary{background:#f5d299;color:#172930;font-weight:600;padding:7px 18px}.primary:hover{background:#ffe9bd}.outline{border:1px solid var(--line);padding:6px 12px}
+kbd{font:600 12px system-ui;display:inline-block;color:#f2e5cf;padding:2px 6px;border-radius:4px;background:#243841;border:1px solid #496067;margin-right:5px}
+.play{position:relative;flex:1;overflow:hidden;isolation:isolate}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,#05142136);pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+.plate,#hint,#message,#barbox{background:var(--dark);border:1px solid #ffffff26;box-shadow:0 5px 22px #0e202722;border-radius:7px}
+.plate{position:absolute;left:2vw;top:20px;padding:12px 17px;max-width:36vw;font-size:14px}
+#world{color:var(--gold);letter-spacing:.15em;font-size:13px}#world[data-reflection],.mint{color:var(--mint)}
+#world:before{content:'◆';font-size:10px;margin-right:7px}#goal{margin-top:3px;font-size:16px}#status,#inventory{color:#abe3df}#inventory:not(:empty){margin-left:15px}
+#dialog{right:2vw;left:auto;max-width:min(330px,34vw);padding:13px 16px}#dialog b{color:var(--mint);font-size:13px;letter-spacing:.1em}
+#reply{margin:5px auto 10px}#dialog button{color:var(--gold);padding:3px;font-size:13px;text-align:left;white-space:normal}#dialog #close{font-size:18px;padding:0 5px;color:#d2dedf}
+#foot{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+#message,#hint,#barbox{padding:8px 17px}#message{color:var(--gold)}#barbox{width:280px;font-size:13px}#barbox div{height:5px;border-radius:4px;background:#61777a;margin:6px 0}#fill{display:block;height:100%;background:#ffe4a8}
+#steps{display:flex;align-items:center;gap:7px;margin-left:8px}#steps i{width:7px;height:7px;transform:rotate(45deg);border:1px solid #eacb92aa}#steps i.on{background:#eacb92}#steps i.now{width:10px;height:10px;background:#ffda97;box-shadow:0 0 8px #f2c98388}
+#veil{position:absolute;inset:0;pointer-events:none;background:#caebe8;opacity:0}#veil.flash{animation:flash .48s ease-out}@keyframes flash{from{opacity:.83}to{opacity:0}}
+dialog{color:#eff1e8;background:#162b33;border:1px solid #b2997366;max-width:min(94vw,560px);width:540px;padding:25px 28px;border-radius:12px;box-shadow:0 25px 80px #0005}dialog::backdrop{background:#08191fb3;backdrop-filter:blur(4px)}
+dialog h2{color:var(--gold)}dialog p{margin:14px auto}dialog .note{color:#aec2c5;font-size:14px}#chapters button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:13px 8px;border-bottom:1px solid var(--line);border-radius:0}#chapters small{color:var(--mint)}
+#clue{padding:15px;border-left:2px solid #dfba7a;background:#142129;color:#f1e1c1}#help hr{border:0;border-bottom:1px solid var(--line);margin:18px 0}
+#desk{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 12%,#314e57,#08161f 88%);padding:10px}
+#screen{position:relative;width:min(86vw,710px);padding:30px clamp(25px,5vw,60px);border:10px solid #091017;outline:1px solid #ffffff29;box-shadow:0 32px 65px #020c15bb;background:#14272e;border-radius:12px;max-height:95%;overflow:auto}
+#screen p{margin:18px 0}#screen h2{font-size:30px;color:var(--gold);letter-spacing:.14em}#screen blockquote{margin:18px 0;border-left:2px solid #d1ac72;padding:10px 20px;background:#1c3239;line-height:2;font-size:17px}#face{width:220px;max-height:42vh;animation:ink 3s both}#screen.black{background:#05090d;color:#9aadb7;text-align:center}#screen.black button{margin-top:12px}
+@keyframes ink{from{opacity:0}to{opacity:.63}}.sub{letter-spacing:.16em;color:#9fbabd;font-size:13px}
+@media(max-width:1010px){footer,.row,nav{gap:6px}header,footer{padding:7px 12px}#steps,.extra{display:none}nav button,footer button{padding:5px 6px;font-size:13px}#title{padding-left:9px;letter-spacing:0}h1{font-size:17px}#goal{font-size:14px}.plate{padding:8px 11px;font-size:13px}#hint,#message{font-size:13px}}@media(max-width:720px){header{flex-wrap:wrap}#dialog{max-width:50vw}footer .row{flex-wrap:wrap}}
+body.office footer,body.office #summon,body.office #ask,body.office #reset,body.office #manual{display:none}
+button:disabled{opacity:.42;cursor:default}#status{font-size:13px}#hud #world{font-weight:bold}
+body.office #screen{background-image:linear-gradient(130deg,#ffffff05,transparent 62%)}
+#screen.black{max-width:min(85vw,680px)}#screen.black #face{height:38vh}
+#hud.scene{visibility:hidden}#desk{padding:14px;background:radial-gradient(ellipse at 15% 5%,#214348 0,transparent 54%),radial-gradient(ellipse at 100% 90%,#5c4535 0,transparent 45%),#091619;overflow:auto}
+#desk:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(110deg,transparent 0 86px,#ffffff04 87px 88px)}
+#desk #screen{width:min(96%,790px);padding:0;border-radius:14px;border:1px solid #68808488;max-height:100%;box-shadow:0 24px 100px #0007}
+#screen.inbox{background:#152a31;display:flex;flex-direction:column;height:min(680px,100%);animation:arrive .48s both}
+.inbox .cap,.inbox .sendline,.inbox .mailend{flex-shrink:0;padding:15px 23px;background:#0f2026}
+.cap .sub{letter-spacing:.05em}.cap strong{font-size:18px}.seal{border-radius:100%;width:36px;height:36px;display:grid;place-items:center;color:#1d3837;background:#efcc88;font-family:serif;font-weight:bold}
+#mailbody{padding:15px clamp(15px,3vw,34px);flex:1;overflow:auto;min-height:90px;scrollbar-color:#658080 transparent}
+#mailbody .mail{display:flex;gap:9px;align-items:flex-end;margin:10px 0 14px;animation:arrive .29s both}
+.mail.me{flex-direction:row-reverse}.mail .bubble{max-width:82%;min-width:0}.mail .words{width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 15px;background:#264048;border-radius:3px 13px 13px 13px}
+.mail .who{display:block;color:#aac4c6;margin-bottom:4px;font-size:13px}.me .who{text-align:right}.me .words{background:#a7d6c4;color:#112e2f;border-radius:13px 3px 13px 13px}
+.read{color:#a2b8b8;white-space:nowrap;font-size:13px}.me .read{color:#ffd18b}.mail .words.file{display:flex;align-items:center;gap:12px;background:#eee7d6;color:#273d40;padding:13px 18px}.file i{background:#296387;color:white;padding:6px 10px;font:bold 18px Georgia;border-radius:4px}.file strong{overflow-wrap:anywhere;font-weight:550}
+.sendline{display:flex;gap:9px;align-items:center}.sendline input{background:#0a1c21;color:#f8f1df;padding:10px 12px;border-radius:6px;border:1px solid #71959466;flex:1;min-width:0;font:inherit;user-select:text}
+.sendline input:focus{outline:1px solid var(--mint)}.sendline input::placeholder{color:#9fb8ba}
+.mailend{display:flex;align-items:center;gap:11px;justify-content:space-between;border-top:1px solid #ffffff1c;flex-wrap:wrap}
+#screen .helper{display:flex;align-items:center;gap:14px;animation:arrive .5s both;color:#9fdacc}.helper svg{width:54px;height:62px;animation:float 2.6s infinite ease-in-out}
+#desk.night{background:#060d11;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0}
+#desk.night:before{background:radial-gradient(ellipse at 50% 0,#16343a77,transparent 72%);position:fixed}
+#desk.night #screen{border:0;outline:0;max-height:none;overflow:visible;box-shadow:none;background:none;flex-shrink:0;margin:auto;padding:32px 18px;text-align:center;width:min(94%,890px)}
+#screen .chapter{animation:arrive .65s both;font:clamp(16px,1.55vw,21px)/1.95 "Songti SC",SimSun,serif;color:#eee8d8}
+.chapter .index{color:#9dcac3;font:14px/1.6 system-ui;letter-spacing:.28em}
+#screen .chapter h2{font-size:clamp(28px,3.5vw,48px);color:#f6d595;letter-spacing:.2em;margin:8px 0 14px}
+.chapter .rule{width:150px;margin:14px auto 24px;height:1px;background:linear-gradient(90deg,transparent,#ceaf76,transparent)}
+.chapter .rule:before{content:'';background:#efc17b;width:7px;height:7px;display:block;transform:translateY(-3px) rotate(45deg);margin:auto}
+#screen .chapter p{margin:13px auto}.chapter em,.verse em{font:italic 1em/1.45 Georgia,"Times New Roman",serif;color:#a8cec6;display:block}.chapter .credit{font-size:15px;color:#a9c3c2}
+#screen .chapter .endhero{display:block;margin:auto;height:clamp(135px,32vh,305px);animation:appear .65s cubic-bezier(.18,.85,.32,1.4) both}
+.pageactions{margin:24px auto 6px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font:15px/1.8 system-ui}
+.pageactions .primary{padding:8px 27px}.pageactions .quiet{color:#9eb7b5}
+#verse{width:min(700px,92vw);max-width:92vw;max-height:90vh;overflow:auto}#verse p{margin:12px 0}
+#dialog{pointer-events:auto;display:flex;flex-direction:column;width:min(385px,42vw);max-width:92vw;max-height:calc(100% - 36px);padding:15px;z-index:5;box-shadow:0 18px 46px #0005;background:#10262bf7}
+#dialog .sendline{margin:8px 0 4px}#dialog #send{padding:9px 14px;color:#112f33}#dialog input{font-size:15px}#dialog #chatlog{overflow:auto;scrollbar-color:#50706d transparent;user-select:text;margin:6px 0}
+#chatlog div{margin:7px 2px;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 11px;width:fit-content;max-width:96%;background:#244248;border-radius:4px 12px 12px 12px}
+#chatlog .you{margin-left:auto;background:#eed6aa;color:#19353a;border-radius:12px 4px 12px 12px}
+#dialog small{font-size:12px;color:#a9c7c6}#dialog #starter{border:1px solid #ffda9755;border-radius:6px;padding:6px 9px;margin:5px 0;width:fit-content}
+#dialog #leave{color:var(--mint);border-bottom:1px solid #98e1d766;border-radius:0}#dialog .spaced{flex-shrink:0}
+#lesson{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}#lesson button,#hear{display:block;text-align:left;white-space:normal;font-size:14px;padding:4px 2px}#lesson button.done{color:#96e3cb}#lesson button.next{color:var(--gold)}#lesson small{display:block;color:#bad1cf;max-width:258px;margin:4px 0;font-size:13px}#hud #lesson #skipLesson{color:#aec2be;font-size:12px;text-decoration:underline;text-underline-offset:3px}#hear{color:var(--gold);margin-top:5px}
+#ask.unread:after{content:' ●';color:var(--mint)}
+#ask.active,#summon.active{box-shadow:0 0 0 2px #ffc67599;animation:shineGuide 1.8s alternate infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes appear{from{opacity:0;transform:translateY(60px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes jiggle{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+@keyframes float{50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes shineGuide{to{box-shadow:0 0 16px #ffda9766}}
+@media(max-width:740px){#dialog{width:min(396px,96vw)}.plate{max-width:56vw}.inbox .cap,.inbox .sendline,.inbox .mailend{padding:9px 12px}#desk{padding:5px}.inbox{font-size:14px}#desk #screen{width:100%}.mailend{gap:5px}.mailend button{white-space:normal}#mailbody{padding:8px 11px}#hint{font-size:12px}#dialog .sendline{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#desk{grid-template-rows:minmax(0,1fr)}#desk #screen.inbox{min-height:0}
+#screen.inbox form,#screen.inbox .mailend{position:relative}
+#dialog .sendline,#dialog small,#dialog .spaced{flex-shrink:0}
+#dialog #chatlog{min-height:52px}
+@media(max-height:565px){#dialog{top:6px;max-height:calc(100% - 12px);padding:8px 12px}#dialog .sendline{margin:2px 0}#dialog #starter{margin:2px 0}#dialog #chatlog{min-height:38px;margin:3px 0}#dialog input{padding:5px 8px}.mailend .helper svg{height:45px}.inbox .cap,.inbox .sendline,.inbox .mailend{padding:8px 14px}#desk{padding:5px}}
+
+#reading{cursor:pointer}#reading .untyped{visibility:hidden}
+#reading .caretOn{position:relative}
+#reading .caretOn::after{content:'';display:inline-block;height:1em;vertical-align:-.12em;width:0;box-shadow:1px 0 0 1px #f2cd84;animation:caretFlash .65s steps(1) infinite}
+@keyframes caretFlash{60%{opacity:.25}}
+.pageactions .lineAdvance{color:#abc5be;padding:8px 27px;font-size:14px}
+#desk.night .pageactions{min-height:46px}
+#screen .guest{position:absolute;bottom:100%;right:16px;z-index:6;display:grid;justify-items:end;gap:12px;pointer-events:none;width:min(282px,70vw);animation:arrive .45s both}
+.guest .endhero{display:block;margin:auto;height:min(88px,14vh)}
+.guest .aside{font:14px/1.6 serif;letter-spacing:.025em;background:#fff1cf;color:#173236;border-radius:14px;box-shadow:0 4px 14px #0003;padding:12px 16px;position:relative;animation:appear .35s .48s both}
+.guest .aside em{display:block;margin-bottom:6px;color:#48675d;font-size:13px}
+.guest .aside:after{content:'';position:absolute;right:54px;top:99%;border:10px solid transparent;border-top-color:#fff1cf}
+@keyframes visit{0%,100%{transform:translateY(12px);opacity:0;visibility:hidden}6%,91%{opacity:1;transform:none;visibility:visible}}
+#dialog #apiSettings{font-size:14px;border:1px solid #ffda974a;padding:4px 9px;white-space:nowrap}
+#apiStatus{line-height:1.55;overflow-wrap:anywhere}
+#apiBox{width:min(462px,94vw);max-height:92dvh;overflow:auto;padding:24px;line-height:1.55}
+#apiBox .spaced{flex-wrap:wrap}#apiBox h2{font-size:21px;letter-spacing:.03em}
+#apiBox label{display:block;font-size:14px;color:var(--mint);margin:12px 0}
+#apiBox input{display:block;width:100%;font:15px system-ui;color:white;background:#0e2026;border:1px solid #537071;border-radius:6px;padding:10px;margin-top:4px}
+#apiBox #apiNote{overflow-wrap:anywhere}#apiBox input:focus{outline:2px solid var(--gold)}
+#apiBox #apiError{color:#ffbc9e;font-size:14px}
+#apiBox .apiActions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+#apiBox button{font-size:14px}#apiBox #apiClose{font-size:22px;padding:0 6px}
+#apiBox .note{margin:10px 0;color:#bdd2d0}#apiBox #apiReset{color:var(--mint)}
+#screen #littleHero{display:grid;gap:2px;pointer-events:auto;color:var(--mint);padding:2px 8px;min-width:120px}
+#littleHero small{font-size:12px;letter-spacing:.03em}
+#littleHero:hover .endhero,#littleHero:focus-visible .endhero{transform:translateY(-4px)}
+@keyframes speech{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#writerTip{flex:none;background:#234348;color:#ffe4ac;text-align:center;font-size:15px;padding:7px 12px;border-top:1px solid #ffda9744;animation:arrive .28s ease-out}
+#dismissTip{padding:1px 8px;margin-left:10px;font-size:18px}
+.invited{outline:2px solid #ffde90;outline-offset:4px}
+#hud #lesson{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;margin:0;border:1px solid #f7cf8477;background:#0b2028ec;box-shadow:0 8px 26px #0003;padding:13px 23px 14px;width:max-content;max-width:91%;border-radius:10px;pointer-events:none}
+#practiceStep{color:var(--mint);font-size:14px;letter-spacing:.12em}
+#instruction{font-size:clamp(18px,1.7vw,24px);font-weight:bold;color:var(--gold);margin:4px 0}
+#hud #lesson small{font-size:14px;max-width:440px;color:#e7ede8;margin:0 auto}
+#manual.active{outline:2px solid var(--gold)}
+</style></head><body class="office"><main>
+<header><div class="row"><svg class="mark" viewBox="0 0 30 36" fill="none" stroke="#edcb92" stroke-width="1.4"><path d="M4 31V14a11 11 0 0122 0v17H4Zm4 0V14a7 7 0 0114 0v17M1 34h28M11 21h8m-4-4v8"/></svg><h1>镜中世界</h1><span id="title">手稿</span><span id="steps"></span></div>
+<nav><button id="chap">选关</button><button id="reset" title="重试本关 · P">重试</button><button id="sound">声音 开</button><button id="manual" title="操作与提示 · H">操作与提示</button><button id="ask" class="outline">镜子 AI · I</button><button id="summon" class="primary">召唤 · M</button></nav></header>
+<div class="play"><canvas aria-label="镜中世界第三人称游戏"></canvas><div class="vignette"></div>
+<div id="hud" hidden><div class="plate"><div><span id="world">现实</span><span id="inventory"></span></div><div id="goal"></div><div id="status"></div>
+<button id="hear" hidden>听俄尔普斯讲述　·　G</button>
+</div>
+<section id="lesson" hidden aria-label="镜子教学">
+  <div id="practiceStep"></div><div id="instruction" aria-live="polite"></div>
+  <small id="learnNote"></small>
+</section>
+<section class="plate" id="dialog" hidden aria-label="和镜面 AI 助手聊天">
+<div class="spaced"><b>◇　镜面 AI 助手</b><button id="close" aria-label="关闭聊天">×</button></div>
+<div id="chatlog" role="log" aria-live="polite"></div>
+<button id="starter"></button>
+<form id="chatForm" class="sendline"><input id="say" maxlength="400" placeholder="和助手说句话……" aria-label="输入消息" autocomplete="off"><button id="send" class="primary">发送</button></form>
+<div class="spaced"><small id="apiStatus" role="status">发送给 DeepSeek · 最近五轮对话和关卡进度</small><button id="apiSettings">API 设置</button></div>
+<div class="spaced"><button id="leave">回到游戏</button><small>Esc 关闭</small></div></section>
+<div id="foot"><div id="barbox" hidden><span id="bartext"></span><div><i id="fill"></i></div></div><div id="message" hidden></div><output id="hint" aria-live="polite"></output></div></div><div id="veil"></div>
+<div id="desk"><section id="screen">正在打开手稿…</section></div></div>
+<footer><div class="row"><span><kbd>WASD</kbd>移动</span><span><kbd>Q / E</kbd>或拖动转向</span><span><kbd>T</kbd>转身</span><span><kbd>F</kbd>交互</span><span><kbd>X</kbd>收镜</span><span><kbd>Z / C</kbd>旋转镜面</span><span><kbd>↑↓←→</kbd>推镜</span></div><div class="row"><button id="turn">转身</button><button id="specific">挥手 · V</button><button id="back">回到镜前 · B</button><button id="action" class="outline">交互 · F</button></div></footer>
+</main><dialog id="menu"><div class="spaced"><h2>手稿目录</h2><button id="resume">返回游戏 ×</button></div><p class="note">可以单独试玩任意一关。切换后会从该关起点开始。</p><div id="chapters"></div></dialog>
+<dialog id="help"><div class="spaced"><h2>操作与提示</h2><button id="exit">返回游戏 ×</button></div><p>WASD 移动，按 Q / E 左右转动视角，也可用鼠标拖动转向，T 转身。靠近物品按 F 拿放。按住 Shift 慢走。</p><p>背对要照的东西，按 M 在前方召镜，再按 M 可换位置。方向键按当前视角平移镜子，Z / C 转镜，Shift 微调。滚轮或 [ 和 ] 可沿镜面垂直方向拉近、推远。镜面宽 3.68 米。正面走入镜中，T 转身走回，或按 B 回到镜前再向前。回到现实后按 X 收镜。</p><p id="special"></p><p class="note">I 打开对话，回车发送，Esc 返回游戏。等回复时可以先关闭聊天继续玩。H 查看说明，P 重试本关，Esc 暂停。右上角可选关。</p><hr><div id="clue" hidden></div><div class="spaced"><button id="reveal" class="outline">给我一点提示</button><button id="continue" class="primary">继续</button></div></dialog>
+<dialog id="apiBox" aria-labelledby="apiTitle" aria-describedby="apiNote">
+<div class="spaced"><h2 id="apiTitle">使用个人 API</h2><button id="apiClose" aria-label="关闭设置">×</button></div>
+<p id="apiNote" class="note"></p>
+<div id="apiChoices" class="apiActions"><button id="apiLater" class="outline">继续使用预设回复</button><button id="apiOwn" class="primary">接入个人 API</button></div>
+<form id="apiForm" autocomplete="off" hidden>
+<label>接口地址<input type="url" id="apiUrl" placeholder="https://api.deepseek.com" spellcheck="false" required maxlength="500"></label>
+<label>模型名称<input id="apiModel" placeholder="deepseek-flash" spellcheck="false" required maxlength="120"></label>
+<label>API Key<input type="password" id="apiKey" autocomplete="off" placeholder="输入自己的密钥" required maxlength="1024"></label>
+<p class="note">仅填写可信的 HTTPS 地址。浏览器会将密钥、新消息、最近五轮对话和关卡进度直接发给该服务商，费用由个人账户承担。切换接口后从新对话开始，刷新页面即清除密钥。</p>
+<p id="apiError" role="alert" hidden></p>
+<div class="apiActions"><button type="button" id="apiReset" class="outline">清除密钥并用公共 API</button><button type="submit" class="primary">使用个人 API</button></div>
+</form></dialog>
+<dialog id="verse"  class="verse"><div class="spaced"><h2>俄尔普斯</h2><button id="verseDone">返回　×</button></div>
+<p><em>si licet et falsi positis ambagibus oris</em>若得允许，让我抛开虚浮的绕弯言辞，</p>
+<p><em>vera loqui sinitis, non huc, ut opaca viderem</em>容我说句真话：我来到此处，不是为了窥探幽暗的，</p>
+<p><em>Tartara, descendi, nec uti villosa colubris</em>塔耳塔洛斯，也不是为了捆缚那浑身盘满毒蛇、</p>
+<p><em>terna Medusaei vincirem guttura monstri:</em>美杜莎式怪兽的三条咽喉：</p>
+<p><em>causa viae est coniunx, in quam calcata venenum</em>我踏上此路的缘由是我的妻子——一条被误踩的毒蛇</p>
+<p><em>vipera diffudit crescentesque abstulit annos.</em>将毒液注入她体内，夺去了她正值盛年的光阴。</p></dialog>
+<!--
+Copyright (c) 2011-2024 PlayCanvas Ltd.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<script src="https://mirror-of-orpheus.branchingparsnip1.chatgpt.site/playcanvas-2.14.0.min.js"></script>
+<script>if(!window.pc)document.write('<script src="https://cdn.jsdelivr.net/npm/playcanvas@2.14.0/build/playcanvas.min.js"><\/script>');</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const hint = get('hint');
+
+function run() {
+  const app = new pc.Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: false } });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  const frame = canvas.parentElement;
+  const camera = new pc.Entity('camera');
+  camera.addComponent('camera', {
+    clearColor: new pc.Color(.075,.101,.129),
+    projection: pc.PROJECTION_PERSPECTIVE,
+    nearClip: .022,
+    farClip: 23,
+    fov: 65
+  });
+  app.root.addChild(camera);
+  function resize() {
+    app.resizeCanvas(frame.clientWidth, frame.clientHeight);
+  }
+  new ResizeObserver(resize).observe(frame);
+  resize();
+
+  const colors = {};
+  function material(hex, glow = 0) {
+    const key = hex + ':' + glow;
+    if (colors[key]) return colors[key];
+    const value = new pc.Color().fromString(hex);
+    const mat = new pc.StandardMaterial();
+    mat.diffuse.copy(value);
+    mat.emissive.copy(value);
+    mat.emissiveIntensity = glow;
+    mat.gloss = .1;
+    mat.update();
+    colors[key] = mat;
+    return mat;
+  }
+  function shape(type, parent, x, y, z, w, h, d, hex, glow = 0) {
+    const e = new pc.Entity();
+    e.addComponent('render', { type, material: material(hex, glow) });
+    e.setLocalPosition(x,y,z);
+    e.setLocalScale(w,h,d);
+    parent.addChild(e);
+    return e;
+  }
+  function group(parent,x,y,z) {
+    const e = new pc.Entity();
+    parent.addChild(e);
+    e.setLocalPosition(x,y,z);
+    return e;
+  }
+  app.scene.ambientLight = new pc.Color(.64,.68,.72);
+  const sun = new pc.Entity();
+  sun.addComponent('light', { type:'directional', color:new pc.Color(1,.91,.77), intensity:.91 });
+  sun.setEulerAngles(-52,-32,0);
+  app.root.addChild(sun);
+
+  const box = (parent,x,y,z,w,h,d,c,g) => shape('box',parent,x,y,z,w,h,d,c,g);
+  const reality=group(app.root,0,0,0);
+  reality.name='Reality';
+  const worldOffset=45;
+  const counterpart=group(app.root,worldOffset,0,0);
+  counterpart.name='Mirror world';
+
+  const maxX=5.10,maxZ=4.19;
+  const hook={x:0,z:-3.55,y:2.42};
+  const halfLength=5.5, width=1.84;
+  const cylinder=(root,x,y,z,w,h,d,c,g)=>shape('cylinder',root,x,y,z,w,h,d,c,g);
+  const sphere=(root,x,y,z,w,h,d,c,g)=>shape('sphere',root,x,y,z,w,h,d,c,g);
+  const vec=(p)=>new pc.Vec3(p.x,p.y,p.z);
+  function segment(node,a,b,r){
+    const delta=vec(b).sub(vec(a)),length=delta.length();
+    node.enabled=length>.0001;
+    // Hidden parents affect enabled getters. Local geometry still needs its own transform.
+    if(length<=.0001)return;
+    node.setLocalPosition((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);
+    node.setLocalScale(r,length,r);
+    const rot=new pc.Quat();
+    if(delta.y < -.99999*length)rot.setFromEulerAngles(180,0,0);
+    else {
+      rot.set(delta.z,0,-delta.x,length+delta.y);
+      rot.normalize();
+    }
+    node.setLocalRotation(rot);
+  }
+  function ring(root,x,y,z,r,t,color,start=0,arc=2*Math.PI){
+    const count=32;
+    const point=a=>({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,z});
+    for(let i=0;i<count;i++){
+      const node=box(root,0,0,0,1,1,1,color);
+      segment(node,point(start+i*arc/count),point(start+(i+1)*arc/count),t);
+      node.setLocalScale(t,node.getLocalScale().y*1.09,t);
+    }
+  }
+  function paintPlane(node,w,h,paint){
+    const surface=document.createElement('canvas');
+    surface.width=w;surface.height=h;
+    paint(surface.getContext('2d'),w,h);
+    const tex=new pc.Texture(app.graphicsDevice,{width:w,height:h,mipmaps:true});
+    tex.setSource(surface);
+    const mat=new pc.StandardMaterial();
+    mat.emissive.set(1,1,1);mat.diffuse.set(0,0,0);
+    mat.emissiveMap=tex;mat.update();node.render.material=mat;
+  }
+
+  const apertureLayer=new pc.Layer({name:'Main-view mirror details'});
+  app.scene.layers.push(apertureLayer);
+
+  camera.camera.layers=[...camera.camera.layers,apertureLayer.id];
+  const reflectionCamera=new pc.Entity('Reflection camera');
+  reflectionCamera.addComponent('camera',{
+    clearColor:new pc.Color(.07,.12,.15),
+    nearClip:.06, farClip:23, fov:65, priority:-1, enabled:false
+  });
+  app.root.addChild(reflectionCamera);
+
+
+  const glass=new pc.ShaderMaterial({
+    uniqueName:'Portable mirror projection',
+    attributes:{vertex_position:pc.SEMANTIC_POSITION},
+    vertexGLSL:`
+      attribute vec3 vertex_position;
+      uniform mat4 matrix_model;
+      uniform mat4 matrix_viewProjection;
+      void main(void) {
+        gl_Position=matrix_viewProjection*matrix_model*vec4(vertex_position,1.0);
+      }`,
+    fragmentGLSL:`
+      uniform sampler2D mirrorView;
+      uniform vec2 windowPixels;
+      void main(void) {
+        vec2 uv=gl_FragCoord.xy/windowPixels;
+        vec3 reflected=texture2D(mirrorView,uv).rgb;
+        gl_FragColor=vec4(mix(reflected,vec3(.30,.56,.67),.075),1.0);
+      }`
+  });
+  glass.cull=pc.CULLFACE_NONE;
+  let reflectionTarget;
+  const windowPixels=new Float32Array(2);
+  function resizeReflection(){
+    const wide=app.graphicsDevice.width, high=app.graphicsDevice.height;
+    if(!wide || !high || (windowPixels[0]===wide && windowPixels[1]===high))return;
+    windowPixels.set([wide,high]);
+    if(reflectionTarget){
+      reflectionTarget.colorBuffer.destroy();
+      reflectionTarget.destroy();
+    }
+    const ratio=Math.min(1,1100/wide);
+    const texture=new pc.Texture(app.graphicsDevice,{
+      name:'Mirror view', width:Math.max(1,Math.round(wide*ratio)), height:Math.max(1,Math.round(high*ratio)),
+      mipmaps:false,minFilter:pc.FILTER_LINEAR,magFilter:pc.FILTER_LINEAR,
+      addressU:pc.ADDRESS_CLAMP_TO_EDGE,addressV:pc.ADDRESS_CLAMP_TO_EDGE
+    });
+    reflectionTarget=new pc.RenderTarget({colorBuffer:texture,depth:true});
+    reflectionCamera.camera.renderTarget=reflectionTarget;
+    glass.setParameter('mirrorView',texture);
+    glass.setParameter('windowPixels',windowPixels);
+  }
+
+  function clockFace(root) {
+    const face = document.createElement('canvas');
+    face.width = face.height = 512;
+    const ctx = face.getContext('2d');
+    ctx.scale(2,2);
+    const texture = new pc.Texture(app.graphicsDevice, { width:512,height:512,mipmaps:true });
+    texture.setSource(face);
+    const mat = new pc.StandardMaterial();
+    mat.diffuse.set(0,0,0);
+    mat.emissive.set(1,1,1);
+    mat.emissiveMap=texture;mat.opacityMap=texture;mat.opacityMapChannel="a";mat.alphaTest=.4;
+    mat.emissiveIntensity=1;
+    mat.update();
+    const panel = shape('plane',root,0,1,.102,1.254,1,1.254,'#cdd8d8');
+    panel.setLocalEulerAngles(90,0,0);
+    panel.render.material=mat;
+    return {panel, dispose(){ mat.destroy(); texture.destroy(); }, draw(seconds,reverse,cool=reverse){
+      ctx.clearRect(0,0,256,256);ctx.fillStyle=cool?'#d8f2f5':'#fff7e2';ctx.beginPath();ctx.arc(128,128,127,0,2*Math.PI);ctx.fill();
+      ctx.strokeStyle='#283745';ctx.lineWidth=5;ctx.beginPath();ctx.arc(128,128,114,0,Math.PI*2);ctx.stroke();
+      for (let tick=0;tick<60;tick++) {
+        const angle=tick*Math.PI/30;
+        const outer=106, inner=tick===0?83:tick%5===0?92:101;
+        ctx.beginPath();
+        ctx.lineWidth=tick===0?6:tick%5===0?4:1.4;
+        ctx.strokeStyle=tick===0?'#a84839':'#283745';
+        ctx.moveTo(128+inner*Math.sin(angle),128-inner*Math.cos(angle));
+        ctx.lineTo(128+outer*Math.sin(angle),128-outer*Math.cos(angle));
+        ctx.stroke();
+      }
+      function hand(angle,len,width,color){
+        const a=angle*Math.PI*2*(reverse?-1:1);
+        ctx.beginPath();ctx.moveTo(128,128);ctx.lineTo(128+len*Math.sin(a),128-len*Math.cos(a));
+        ctx.lineWidth=width;ctx.lineCap='round';ctx.strokeStyle=color;ctx.stroke();
+      }
+      hand(seconds/43200,48,9,'#35444b');
+      hand(seconds/3600,72,6,'#35444b');
+      hand(seconds/60,79,3,'#a84839');
+      ctx.beginPath();ctx.fillStyle='#a84839';ctx.arc(128,128,6,0,Math.PI*2);ctx.fill();
+      texture.upload();
+    }};
+  }
+
+
+  function mirrorFrame(name){
+    const frame=group(app.root,0,0,0);frame.name=name;
+    const trim='#204252',edge='#6cd8de';
+    for(const side of [-1,1]){
+      box(frame,side*(width+.052),1.47,0,.12,2.94,.12,trim);
+      box(frame,side*width,1.47,0,.032,2.84,.14,edge,.36);
+      box(frame,side*(width+.05),.045,0,.28,.09,.68,trim);
+    }
+    for(const y of [.046,2.9]){
+      box(frame,0,y,0,2*width+.22,.084,.12,trim);
+      box(frame,0,y+(y<1?.044:-.044),0,width*2,.025,.14,edge,.44);
+    }
+    const pane=shape('plane',frame,0,1.47,0,width*2,1,2.79,edge);
+    pane.setLocalEulerAngles(90,0,0);pane.render.material=glass;
+    const backing=box(frame,0,1.47,0,width*2,2.79,.04,'#456373');
+    for(const child of frame.children)child.render.layers=[apertureLayer.id];
+    frame.enabled=false;
+    return {frame,pane,backing};
+  }
+  const realMirror=mirrorFrame('Summoned mirror'), innerMirror=mirrorFrame('Mirror return');
+  function makeSculpture(parent){
+    const root=group(parent,0,0,0);
+    cylinder(root,0,.065,0,.85,.13,.85,'#81361e');
+    cylinder(root,0,.23,0,.53,.23,.53,'#db592c');
+    for(let i=0;i<7;i++)box(root,0,.41+i*.10,0,.7,.104,.61,'#eb612b').setLocalEulerAngles(0,i*12,0);
+    sphere(root,.075,1.29,0,.54,.54,.54,'#ff803e');
+    return root;
+  }
+  function makeClock(parent){
+    const root=group(parent,0,0,0);
+    cylinder(root,0,.05,0,.73,.10,.56,'#164257');
+    cylinder(root,0,.29,0,.11,.54,.11,'#20566c');
+    const shell=cylinder(root,0,1,0,1.34,.19,1.34,'#1e6075');
+    shell.setLocalEulerAngles(90,0,0);
+    const face=clockFace(root);
+    return {root,face};
+  }
+  const subjects=[];
+  function subject(kind,x,make){
+    const base={x,z:-1.96,y:.55};
+    const items=[reality,counterpart].map((world,i)=>{
+      const model=make(world),root=model instanceof pc.Entity ? model : model.root;
+      root.name=(i?'Mirror ':'Real ')+kind;
+      root.setLocalPosition(x,base.y,base.z);
+      const item={...base,base,root,face:model.face,kind,inner:!!i,copy:!!i,linked:!!i};
+      subjects.push(item);
+      return item;
+    });
+    items[1].original=items[0];
+    return items;
+  }
+  const [statue,statueImage]=subject('雕塑',-2.24,makeSculpture);
+  const [clock,clockImage]=subject('时钟',2.24,makeClock);
+  // One dial shared across the threshold. The reflected room reverses its geometry.
+  const linkedFace=clock.face.panel.render.material;
+  const detachedFace=clockImage.face.panel.render.material;
+  clockImage.face.panel.render.material=linkedFace;
+
+  function signed(point,plane=mirror){
+    return (point.x-plane.x)*plane.nx+(point.z-plane.z)*plane.nz;
+  }
+  function reflect(point){
+    const d=signed(point);
+    return {x:point.x-2*d*mirror.nx,z:point.z-2*d*mirror.nz};
+  }
+  function reflectVector(dx,dz){
+    const dot=dx*mirror.nx+dz*mirror.nz;
+    return {x:dx-2*dot*mirror.nx,z:dz-2*dot*mirror.nz};
+  }
+
+  reflectionCamera.camera.calculateProjection=matrix=>{
+    const lens=reflectionCamera.camera;
+    matrix.setPerspective(lens.fov,lens.aspectRatio,lens.nearClip,lens.farClip);
+    if(!mirror)return;
+    const sense=inside?1:-1;
+    const normal=new pc.Vec3(sense*mirror.nx,0,sense*mirror.nz);
+    const eye=reflectionCamera.getPosition();
+    const centerX=mirror.x+(inside?0:worldOffset);
+    const px=normal.dot(reflectionCamera.right);
+    const py=normal.dot(reflectionCamera.up);
+    const pz=-normal.dot(reflectionCamera.forward);
+    const pw=normal.x*(eye.x-centerX)+normal.z*(eye.z-mirror.z)-.014;
+    const m=matrix.data;
+    const cornerX=(Math.sign(px)+m[8])/m[0];
+    const cornerY=(Math.sign(py)+m[9])/m[5];
+    const cornerW=(1+m[10])/m[14];
+    const dot=px*cornerX+py*cornerY-pz+pw*cornerW;
+    if(dot<=.0001)return;
+    const scale=2/dot;
+    m[2]=px*scale;m[6]=py*scale;m[10]=pz*scale+1;m[14]=pw*scale;
+  };
+
+
+  // Both rigs receive exactly the same pose in room-local coordinates.
+  function makeObserver(parent,name){
+    const body=group(parent,0,0,0);
+    body.name=name;
+    const cuffs='#243c50', hair='#392632',skin='#ffbd8e';
+    const gold='#ffae24',red='#ff422e',blue='#286980';
+    const shadow=shape('plane',body,0,.012,0,1.04,1,.8,cuffs);
+    paintPlane(shadow,128,128,ctx=>{
+      const gradient=ctx.createRadialGradient(64,64,6,64,64,63);
+      gradient.addColorStop(0,'rgba(18,32,42,.56)');
+      gradient.addColorStop(1,'rgba(18,32,42,0)');
+      ctx.fillStyle=gradient;ctx.fillRect(0,0,128,128);
+    });
+    const sm=shadow.render.material;
+    sm.opacityMap=sm.emissiveMap;sm.opacityMapChannel='a';
+    sm.blendType=pc.BLEND_NORMAL;sm.depthWrite=false;sm.update();
+    const torso=group(body,0,.68,0);
+    const ivory='#fff2d5',mist='#dbd7bc',marine='#166366',trim='#ecb85f',leather='#834632';
+    // Pleated chiton. Shared angular samples keep the woven borders flush with the folds.
+    function woven(rows,col){
+      const pos=[],faces=[],n=72;
+      rows.forEach(([y,rx,rz,fold],j)=>{
+        for(let i=0;i<n;i++){
+          const a=2*Math.PI*i/n,f=1+fold*(.75*Math.cos(a*12)+.25*Math.sin(6*a));
+          pos.push(rx*f*Math.sin(a),y+fold*.145*Math.cos(6*a),rz*f*Math.cos(a));
+          if(j){
+            const b=(j-1)*n+i,e=(j-1)*n+(i+1)%n;
+            faces.push(b,e,b+n,e,e+n,b+n);
+          }
+        }
+      });
+      const mesh=new pc.Mesh(app.graphicsDevice);
+      mesh.setPositions(pos);mesh.setNormals(pc.calculateNormals(pos,faces));mesh.setIndices(faces);mesh.update();
+      const m=material(col).clone();m.cull=pc.CULLFACE_NONE;m.update();
+      const ent=group(torso,0,0,0);ent.name='Chiton';
+      ent.addComponent('render',{type:'asset',meshInstances:[new pc.MeshInstance(mesh,m,ent)]});
+    }
+    const hems=[[-.264,.32,.297,.075],[-.235,.319,.295,.075],[-.205,.315,.291,.07],[-.19,.313,.29,.07],[.082,.237,.194,.027]];
+    [ivory,marine,trim,ivory].forEach((c,i)=>woven(hems.slice(i,i+2),c));
+    woven([[.08,.235,.195,.03],[.16,.277,.219,.05],[.38,.251,.205,.035],[.503,.282,.194,.02],[.55,.216,.151,.025]],ivory);
+    cylinder(torso,0,.083,0,.512,.08,.409,leather);
+    cylinder(torso,0,.098,0,.519,.017,.416,trim);
+    sphere(torso,0,.542,0,.541,.186,.371,ivory);
+    cylinder(torso,0,.61,0,.243,.185,.22,skin);
+    for(const z of [-1,1]){
+      const sash=group(torso,-.035,.363,z*.193);
+      sash.setLocalEulerAngles(0,0,44);
+      sphere(sash,0,0,0,.218,.692,.119,marine);
+      sphere(sash,.053,0,z*.048,.021,.594,.017,trim);
+      sphere(sash,-.036,0,z*.049,.028,.53,.023,'#298785');
+      sphere(torso,-.232,.534,z*.162,.141,.14,.068,trim,.12);
+      sphere(torso,-.232,.534,z*.199,.076,.078,.03,'#95452e');
+      sphere(torso,0,.082,z*.217,.102,.102,.038,trim);
+    }
+    sphere(torso,-.252,.52,0,.235,.175,.354,marine);
+    const head=group(torso,0,.863,0);
+    sphere(head,0,-.028,-.035,.547,.549,.519,skin,.07);
+    sphere(head,0,.082,.021,.616,.556,.586,hair);
+    sphere(head,0,0,.104,.58,.456,.403,hair);
+    for(let i=0;i<13;i++){
+      const a=i*2*Math.PI/13;
+      sphere(head,Math.sin(a)*.228,.117+.031*Math.sin(a*5),.01+.211*Math.cos(a),.193,.214,.193,i%3?hair:'#4e3331');
+      if(Math.cos(a)>-.24)sphere(head,Math.sin(a)*.223,-.045,.02+.208*Math.cos(a),.166,.193,.164,hair);
+    }
+    for(const side of [-1,1]){
+      sphere(head,side*.258,-.056,-.067,.091,.134,.101,skin);
+      sphere(head,side*.098,-.052,-.273,.044,.076,.029,'#271e2e');
+      sphere(head,side*.133,-.106,-.248,.061,.026,.015,'#d97559');
+      for(let i=0;i<9;i++){
+        const a=side*(.08+i*.342),y=.076+i*.013;
+        const leaf=group(head,.328*Math.sin(a),y,.018+.312*Math.cos(a));
+        leaf.setLocalEulerAngles(0,a*180/Math.PI,0);
+        sphere(leaf,0,0,0,.165,.056,.043,i%2?'#e6ac45':'#f7ce6e',.13).setLocalEulerAngles(0,0,side*(i%2?28:-22));
+      }
+      sphere(head,side*.041,.023,.351,.036,.157,.032,trim).setLocalEulerAngles(0,0,side*22);
+    }
+    sphere(head,0,.087,.35,.079,.079,.041,trim,.1);
+    const limbs=[];
+    for(const side of [-1,1]){
+      const shoulder=group(torso,side*.29,.50,0);
+      sphere(shoulder,0,-.112,0,.178,.368,.195,skin);
+      sphere(shoulder,0,-.027,0,.218,.186,.25,side<0?marine:ivory);
+      cylinder(shoulder,0,-.16,0,.187,.073,.201,side===1?red:blue,.09);
+      cylinder(shoulder,0,-.198,0,.188,.017,.202,trim);
+      const forearm=group(shoulder,0,-.266,0);
+      sphere(forearm,0,-.104,0,.154,.313,.159,skin);
+      cylinder(forearm,0,-.18,0,.157,.055,.166,trim);
+      sphere(forearm,0,-.264,-.005,.141,.163,.155,skin);
+      const hip=group(torso,side*.127,-.005,0);
+      sphere(hip,0,-.154,0,.178,.367,.194,skin);
+      const knee=group(hip,0,-.286,0);
+      sphere(knee,0,-.114,0,.168,.354,.175,skin);
+      sphere(knee,0,-.265,-.042,.196,.134,.32,skin);
+      box(knee,0,-.32,-.046,.195,.041,.315,leather);
+      for(const angle of [-26,26])cylinder(knee,0,-.151,0,.183,.032,.195,leather).setLocalEulerAngles(0,0,angle);
+      cylinder(knee,0,-.098,0,.178,.03,.189,leather);
+      box(knee,0,-.26,-.114,.195,.107,.055,leather);
+      box(knee,0,-.21,-.116,.079,.029,.057,trim);
+      limbs.push({side,shoulder,forearm,hip,knee});
+    }
+    return {body,torso,head,limbs};
+  }
+  const player=makeObserver(reality,'Player');
+  const imagePlayer=makeObserver(counterpart,'Player image');
+  let stride=0,walk=0,wave=0;
+  function posePlayers(dt=0,travel=0){
+    if(travel>0)stride+=travel*4.22;
+    walk+=((travel>.00001?1:0)-walk)*Math.min(1,dt*16);
+    wave=Math.max(0,wave-dt);
+    const waveWeight=Math.min(1,wave*4,(2.25-wave)*5);
+    const look=facing();
+    const local=inside?reflectVector(look.x,look.z):look;
+    const angle=Math.atan2(-local.x,-local.z)*180/Math.PI;
+    for(const rig of [player,imagePlayer]){
+      rig.body.setLocalPosition(x,0,z);
+      rig.body.setLocalEulerAngles(0,angle,0);
+      rig.body.setLocalScale(inside?-1:1,1,1);
+      rig.torso.setLocalPosition(0,.68+.038*walk*Math.sin(stride)**2,0);
+      rig.torso.setLocalEulerAngles(0,4*walk*Math.sin(stride),1.6*walk*Math.cos(stride));
+      rig.head.setLocalEulerAngles(pitch*20,0,0);
+      for(const limb of rig.limbs){
+        const swing=limb.side*Math.sin(stride)*walk;
+        limb.hip.setLocalEulerAngles(swing*29,0,0);
+        limb.knee.setLocalEulerAngles(-Math.max(0,limb.side*Math.cos(stride))*32*walk,0,0);
+        const salute=limb.side===1?waveWeight:0;
+        const lift=carry?55:-swing*24+4;
+        limb.shoulder.setLocalEulerAngles(lift*(1-salute),0,limb.side*6+salute*88);
+        limb.forearm.setLocalEulerAngles(carry?46:10,0,salute*(73+22*Math.sin(wave*12)));
+      }
+    }
+    imagePlayer.body.enabled=!!mirror;
+  }
+
+  // The orbit arm is evaluated in the coordinates of the occupied room.
+  // Both cameras then use one eye position relative to the portal.
+  function followCamera(){
+    const dir=facing();
+    if(aim && !inside){
+      camera.setPosition(x,1.57,z);
+      camera.lookAt(x+dir.x,1.57,z+dir.z);
+      return {eye:{x,z},eyeX:x,eyeZ:z,height:1.57};
+    }
+    const focus=stage===1 && !carry?clamp((2.5-distance(clock))/1.28,0,1):0;
+    const lateral=.83+focus*.55;
+    const back=3.02-focus*1.41;
+    const dx=-back*dir.x-lateral*dir.z,dz=-back*dir.z+lateral*dir.x;
+    const arm=inside?reflectVector(dx,dz):{x:dx,z:dz};
+    let t=1;
+    for(const [pos,delta,bound] of [[x,arm.x,5.22],[z,arm.z,4.295]]){
+      if(Math.abs(delta)>.0001)t=Math.min(t,(Math.sign(delta)*bound-pos)/delta);
+    }
+    // Shorten the boom before a plinth or the hook support can hide the actor.
+    for(const [cx,cz,rx,rz] of solids){
+      let enter=0,exit=1;
+      for(const [rel,v,r] of [[x-cx,arm.x,rx],[z-cz,arm.z,rz]]){
+        if(Math.abs(v)<1e-6){if(Math.abs(rel)>r)exit=-1;continue}
+        const a=(-r-rel)/v,b=(r-rel)/v;
+        enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
+      }
+      if(enter<exit && enter>0)t=Math.min(t,Math.max(.045,enter-.025));
+    }
+        t=clamp(t,0,1);
+    const eye={x:x+t*arm.x,z:z+t*arm.z};
+    const planar=inside?reflect(eye):eye;
+    const height=clamp(2.12+focus*.92-pitch*2.2+(1-t)*.32,1.12,3.8);
+    const eyeX=planar.x+(inside?worldOffset:0);
+    camera.setPosition(eyeX,height,planar.z);
+    const tilt=Math.atan2(1.16-height,back*t+1.45)+pitch*.36;
+    camera.lookAt(eyeX+dir.x+.43*focus*dir.z,height+Math.tan(tilt),planar.z+dir.z-.43*focus*dir.x);
+    return {eye,eyeX,eyeZ:planar.z,height};
+  }
+  function updateView(){
+    const {eye,eyeX,eyeZ,height}=followCamera();
+    player.body.enabled=!aim && Math.hypot(eye.x-x,eye.z-z)>.48;imagePlayer.body.enabled=!!mirror && !aim;
+    const label=get('world'),caption=inside?'镜中':'现实';
+    if(label.textContent!==caption)label.textContent=caption;
+    label.toggleAttribute('data-reflection',inside);
+    if(!mirror)return;
+    if(inScene()&&!state.reveal){
+      const p=reflect({x:-.22,z:-.5});
+      const heading=new pc.Vec3(p.x-eyeX,1.57-height,p.z-eyeZ).normalize();
+      const dir=camera.forward.clone().lerp(camera.forward,heading,ease(state.after/.74)*.94);
+      camera.lookAt(eyeX+dir.x,height+dir.y,eyeZ+dir.z);
+      player.body.enabled=imagePlayer.body.enabled=false;
+    }
+    const current=inside?innerMirror:realMirror;
+    const front=signed(eye)>.015;
+    // As the character steps across, the boom can still be behind the portal.
+    // Cut the intervening frame away until the camera clears the threshold.
+    const through=signed(atPlayer())>0 && !front;
+    current.frame.enabled=!through;
+    current.pane.enabled=front;
+    current.backing.enabled=!front;
+    resizeReflection();
+    reflectionCamera.camera.enabled=front && !!reflectionTarget;
+    if(front){
+      reflectionCamera.setPosition(eyeX+(inside?-worldOffset:worldOffset),height,eyeZ);
+      reflectionCamera.setRotation(camera.getRotation());
+    }
+  }
+
+  const gold='#dda45b',shine='#ffcf75', jade='#299a96', cream='#f4e0c5',ink='#203947',red='#bb4937';
+  const P=(x,y,z)=>({x,y,z});
+  const length=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const between=(a,b,t)=>P(lerp(a.x,b.x,t),lerp(a.y,b.y,t),lerp(a.z,b.z,t));
+  function bar(g,a,b,r,col,glow=0){
+    const obj=cylinder(g,0,0,0,1,1,1,col,glow);segment(obj,a,b,r);return obj;
+  }
+  function ball(g,p,r,c,glow=0){return sphere(g,p.x,p.y,p.z,r,r,r,c,glow)}
+  function coil(g,x,y,z,r,t,c){
+    const o=group(g,x,y,z);ring(o,0,0,0,r,t,c);o.setLocalEulerAngles(-90,0,0);return o;
+  }
+  function disk(g,x,y,z,r,d,c,glow=0){
+    const e=cylinder(g,x,y,z,2*r,d,2*r,c,glow);e.setLocalEulerAngles(90,0,0);return e;
+  }
+  function apple(g){
+    const o=group(g,0,0,0);
+    for(const i of [-1,1])sphere(o,.072*i,0,0,.32,.4,.365,'#e32e21',.12);
+    bar(o,P(0,.14,0),P(.045,.315,0),.039,'#733918');
+    sphere(o,.125,.264,0,.24,.084,.113,'#65a435',.1).setLocalEulerAngles(0,0,28);
+    return o;
+  }
+  function makeCoil(g){
+    let o=group(g,0,0,0);
+    for(let i=0;i<4;i++) {const c=cylinder(o,0,.044*i,0,.72-i*.053,.042,.72-i*.053,'#b67233');c.setLocalEulerAngles(0,0,(i-2)*3)}
+    cylinder(o,0,.16,0,.22,.024,.22,'#543724');
+    const a=apple(o);a.setLocalPosition(0,.36,0);
+    return o;
+  }
+  function serpent(g){
+    const s=group(g,0,0,0),head=group(s,0,.73,0),body=[];
+    for(let i=0;i<14;i++)body.push(sphere(s,0,0,0,1,1,1,i%4===1?'#dfb450':'#1a6a62'));
+    sphere(head,0,0,0,.64,.46,.59,'#218070');
+    sphere(head,0,-.096,.163,.506,.232,.42,'#e4bb69');
+    for(const i of [-1,1]){
+      sphere(head,i*.184,.04,.218,.127,.129,.102,shine,.25);
+      sphere(head,i*.185,.04,.259,.038,.094,.041,ink);
+      bar(head,P(0,-.125,.34),P(i*.055,-.165,.53),.025,'#ff5a4c');
+    }
+    return {s,head,body};
+  }
+  function lover(g,side){
+    const wife=side===1,skin=wife?'#ffdcba':'#efb47d',dress=wife?'#bde4df':'#b55342',hair=wife?'#82452f':'#31263a';
+    const o=group(g,side*1.26,0,wife?-2:-.5);
+    cylinder(o,0,.08,0,1.15,.16,1.15,'#695669');
+    for(let j=0;j<5;j++)cylinder(o,0,.27+.164*j,0,.81-.074*j,.185,.66-.045*j,dress);
+    sphere(o,0,1.24,0,.62,.85,.49,dress);
+    cylinder(o,0,1.066,0,.585,.067,.487,gold);
+    sphere(o,0,1.55,0,.688,.212,.53,wife?cream:'#733742');
+    cylinder(o,0,1.676,0,.215,.25,.22,skin);
+    const head=group(o,0,1.915,0);head.setLocalEulerAngles(0,-side*55,side*8);
+    sphere(head,0,0,.035,.482,.535,.445,skin);
+    sphere(head,0,.109,-.034,.536,.478,.505,hair);
+    for(const i of [-1,1]){
+      sphere(head,.202*i,0,-.023,.13,.267,.22,hair);
+      sphere(head,.10*i,-.023,.24,.042,.066,.033,ink);
+    }
+    for(let j=0;j<7;j++){
+      const a=j*.48;
+      sphere(head,Math.cos(a)*.247,.16,Math.sin(a)*.223,.1,.059,.1,wife?cream:gold);
+    }
+    if(wife)sphere(o,.172,1.59,-.117,.54,1.04,.42,hair);
+    bar(o,P(.24*side,1.51,0),P(side*.385,.964,0),.185,dress);
+    if(!wife){
+      const ly=group(o,-.36,.959,.21);
+      for(let k=-1;k<=1;k++)bar(ly,P(.066*k,-.17,0),P(.066*k,.254,0),.014,shine);
+      for(const i of [-1,1])bar(ly,P(.107*i,-.202,0),P(.24*i,.35,0),.054,gold);
+      box(ly,0,.234,0,.42,.05,.065,gold);sphere(ly,0,-.166,0,.37,.215,.08,gold);
+    }
+    bar(o,P(-side*.21,1.5,0),P(-side*.64,1.45,0),.212,dress);
+    bar(o,P(-side*.62,1.45,0),P(-side*.977,1.57,0),.128,skin);
+    ball(o,P(-side*.918,1.55,0),.162,gold,.22);
+    const palm=group(o,-1.04*side,1.57,0);
+    sphere(palm,0,0,0,.205,.169,.135,skin,.16);
+    const fingers=group(palm,-side*.064,0,0);
+    for(let j=-1;j<=1;j++)sphere(fingers,-side*.06,.046*j,0,.173-.033*Math.abs(j),.047,.065,skin,.16);
+    bar(palm,P(0,.038,0),P(-side*.078,.141,0),.054,skin);
+    const halo=disk(palm,0,0,-.08,.151,.023,shine,.63);
+    const tears=[],lips=[];
+    for(const j of [-1,1]){
+      const tear=group(head,j*.103,-.085,.222);
+      sphere(tear,0,0,0,.039,.087,.04,'#99e6f5',.4);
+      ball(tear,P(0,-.035,.006),.047,'#b5f5ff',.34);
+      tears.push(tear);
+    }
+    for(let j=-10;j<=10;j++)lips.push(ball(head,P(j*.007,-.124,.222),.021,'#6f382e'));
+    return {o,fingers,halo,palm,tears,lips,head};
+  }
+  function throne(o,paint){
+    box(o,0,.51,-.03,1.15,.19,1.08,paint);
+    box(o,0,1.14,-.42,1.14,1.51,.18,paint);
+    for(const i of [-1,1]){
+      box(o,i*.49,.47,.34,.12,.92,.15,paint);
+      box(o,i*.49,.93,0,.16,.09,.94,gold);
+      box(o,i*.49,1,-.43,.13,1.98,.14,paint);
+      ball(o,P(i*.49,2,-.43),.19,gold);
+    }
+  }
+  function gorgon(g){
+    const o=group(g,-4.38,0,-.76),eyes=[];o.setLocalEulerAngles(0,Math.atan2(4.38,3.28)*180/Math.PI,0);
+    throne(o,'#143e43');
+    for(const k of [-1,1]){
+      sphere(o,k*.205,.64,.39,.45,.38,.86,'#3a8a81');
+      cylinder(o,k*.205,.356,.66,.36,.635,.37,'#206462');
+      sphere(o,k*.205,.12,.763,.32,.19,.48,'#d6ab66');
+      sphere(o,k*.465,1.11,.11,.215,.212,.61,'#89b19b');
+    }
+    cylinder(o,0,.132,0,1.34,.26,1.34,'#355158');
+    cylinder(o,0,.59,0,.72,.71,.72,'#3a8a81');
+    sphere(o,0,1.02,0,1.15,.666,.76,'#206462');
+    cylinder(o,0,1.204,0,.7,.13,.7,gold);
+    sphere(o,0,1.623,0,.961,1.07,.89,'#89b19b');
+    sphere(o,0,1.918,-.12,1.29,1.018,.94,'#143e43');
+    for(let j=-4;j<=4;j++){
+      const a=j*.487,t=Math.sin(a),u=Math.cos(a);
+      const q=P(t*.84,1.81+.83*u,-.04),k=P(1.015*Math.sin(a+.22),1.86+.984*Math.cos(a+.22),.162);
+      bar(o,P(t*.41,1.76+.44*u,0),q,.198,'#19625b');
+      bar(o,q,k,.129,j%2?'#1d7770':'#31887c');
+      ball(o,k,.225,'#278375');ball(o,P(k.x,k.y,k.z+.101),.062,shine,.35);
+    }
+    for(const i of [-1,1]){
+      const eye=group(o,.187*i,1.57,.421);eyes.push(eye);
+      sphere(eye,0,0,0,.257,.13,.096,'#ff5637',.87);
+      sphere(eye,0,0,.051,.035,.105,.03,'#410e28');
+      box(o,.2*i,1.697,.412,.32,.058,.062,ink).setLocalEulerAngles(0,0,20*i);
+    }
+    box(o,0,1.356,.37,.185,.031,.046,'#305147');
+    box(o,0,1.975,.34,.226,.226,.113,gold).setLocalEulerAngles(0,0,45);
+    return {o,eyes};
+  }
+  function guardian(g){
+    const o=group(g,.84,0,-3.05),core=group(o,0,1.57,0);
+    const fur='#542842',hide='#80394b',teeth='#fff2cb';
+    cylinder(o,0,.11,0,1.29,.22,1.03,'#353245');
+    sphere(o,0,.87,0,1.10,1.41,.81,fur);
+    sphere(o,0,.86,.26,.71,.87,.38,hide);
+    for(const k of [-1,1]){
+      sphere(o,k*.396,.355,.36,.53,.39,.7,fur);
+      sphere(o,k*.53,1.05,.11,.44,.74,.59,hide);
+      for(let j=-1;j<=1;j++)sphere(o,k*.39+j*.119,.293,.636,.097,.115,.29,teeth);
+      const root=P(k*.344,.276,0),mid=P(k*.631,.504,-.029),end=P(k*.541,.788,-.087);
+      bar(core,root,mid,.185,teeth);ball(core,mid,.17,teeth);bar(core,mid,end,.099,teeth);
+      sphere(core,k*.149,-.26,.418,.089,.244,.103,teeth).setLocalEulerAngles(0,0,k*17);
+    }
+    sphere(core,0,.04,0,1.02,.87,.85,hide);
+    sphere(core,0,-.189,.293,.632,.246,.259,'#291c2e');
+    sphere(core,0,.069,.382,.59,.421,.17,fur);
+    sphere(core,0,.069,.44,.467,.312,.125,'#ffa42b',.68);
+    sphere(core,0,.064,.503,.09,.281,.034,'#27152c');
+    return {o,core};
+  }
+
+  const themes=[
+    ['#d5cdb7','#f5ead3','#97b5ad','#255859','#e6bb70','#d3e5d9'],
+    ['#b6c8ce','#dde9eb','#7d9eb3','#284366','#ffc574','#d7ecff'],
+    ['#b1bf9e','#e4dab1','#779789','#2c5746','#edb256','#eaf0c4'],
+    ['#968798','#e7cdbb','#ac8b90','#553956','#ffbf77','#ffceb4'],
+    ['#68888f','#a8beb2','#586f77','#193d47','#e8a35b','#a1cecd']
+  ];
+  const tables=[[],[],[],[],[]];
+  function hall(g,n){
+    const [stone,white,band,deep,brass,sky]=themes[n];
+    const tile=shape('plane',g,0,0,0,12,1,10,stone);
+    paintPlane(tile,1536,1280,(ctx,w,h)=>{
+      ctx.scale(128,128);ctx.translate(6,5);
+      ctx.fillStyle=stone;ctx.fillRect(-6,-5,12,10);
+      ctx.lineWidth=.012;ctx.strokeStyle=deep+'53';
+      for(let i=-6;i<6;i++)for(let j=-5;j<5;j++)ctx.strokeRect(i,j,1,1);
+      ctx.fillStyle=deep+'42';ctx.fillRect(-1.21,-5,2.42,10);
+      for(const s of [-1,1]){
+        ctx.fillStyle=brass;ctx.fillRect(s*1.14,-5,.027,10);
+        ctx.fillStyle=deep+'9a';ctx.fillRect(s*1.25,-5,.04,10);
+      }
+      for(let j=0;j<6;j++){
+        ctx.fillStyle='#ffffdf29';ctx.beginPath();let u=-7+1.92*j;
+        ctx.moveTo(-6,u);ctx.lineTo(6,u+4.4);ctx.lineTo(6,u+5.4);ctx.lineTo(-6,u+1);ctx.fill();
+      }
+      ctx.strokeStyle=brass;ctx.lineWidth=.023;
+      for(let i of [1.85,1.94]){ctx.beginPath();ctx.arc(0,-.47,i,0,6.29);ctx.stroke()}
+      for(let j=0;j<24;j++){ctx.save();ctx.translate(0,-.47);ctx.rotate(j*Math.PI/12);ctx.fillStyle=brass;ctx.fillRect(-.015,1.68,.03,j%3?.068:.17);ctx.restore()}
+      if(n===2){
+        ctx.fillStyle=deep;
+        for(let i=0;i<=25;i++)ctx.fillRect(-.09,-3.55+i*.25,i%4?.18:.4,.027);
+      }
+      function shade(x,z,rx,rz){
+        ctx.save();ctx.translate(x,z);ctx.scale(rx,rz);
+        let p=ctx.createRadialGradient(0,0,0,0,0,1);p.addColorStop(0,'#13192988');p.addColorStop(1,'#10142100');
+        ctx.fillStyle=p;ctx.fillRect(-1,-1,2,2);ctx.restore();
+      }
+      for(let s of [-1,1]){
+        for(let v=-4;v<=4;v+=2)shade(s*5.44,v,1.26,1.4);
+        if(n<2)shade(s*2,-2,1.62,1.25);
+      }
+      for(let [u,v] of [[[0,-.55]],[],[[1.95,-1.04]],[[1.26,-2],[-1.26,-.5]],[[2.62,-1.04],[0,-3.35]]][n])shade(u,v,1.07,.81);
+      shade(0,-4,2.6,1);
+    });
+    // The sky and hills are painted on the inner walls of the colonnade.
+    const skyWindow=shape('plane',g,0,2.345,-4.98,12,1,4.7,sky);
+    skyWindow.setLocalEulerAngles(90,0,0);
+    paintPlane(skyWindow,1536,600,(c,w,h)=>{
+      let p=c.createLinearGradient(0,0,0,h);p.addColorStop(0,deep);p.addColorStop(.66,sky);p.addColorStop(1,white);c.fillStyle=p;c.fillRect(0,0,w,h);
+      c.fillStyle='#fff2cc';c.beginPath();c.arc(1150,173,70,0,6.29);c.fill();
+      for(let j=0;j<3;j++){
+        c.fillStyle=[band,deep+'a0',deep][j];c.beginPath();c.moveTo(0,h);
+        for(let i=0;i<=w;i+=24)c.lineTo(i,311+86*j+Math.sin(i*.013+j*2)*48+Math.cos(i*.026)*20);
+        c.lineTo(w,h);c.fill();
+      }
+      c.strokeStyle=deep;c.lineWidth=4;
+      for(let i=0;i<6;i++){let u=214+i*46,v=166+Math.sin(i)*24;c.beginPath();c.moveTo(u-14,v-8);c.lineTo(u,v);c.lineTo(u+14,v-7);c.stroke()}
+    });
+    for(let i=0;i<3;i++){
+      const wall=skyWindow.clone();g.addChild(wall);wall.setLocalEulerAngles(90,-(i+1)*90,0);
+      wall.setLocalPosition(i===0?5.98:i===2?-5.98:0,2.345,i===1?4.98:0);
+      if(i!==1)wall.setLocalScale(10,1,4.7);
+    }
+    box(g,0,4.74,0,12,.15,10,band);
+    for(let s of [-1,1]){
+      box(g,0,.38,s*4.86,12,.76,.24,band);
+      box(g,0,.815,s*4.82,12,.11,.34,white);
+      box(g,s*5.88,.38,0,.24,.76,10,band);
+      box(g,s*5.82,.815,0,.34,.11,10,white);
+      box(g,0,4.34,s*4.71,12,.55,.6,deep);
+      box(g,s*5.75,4.37,0,.6,.55,10,deep);
+      box(g,0,4.06,s*4.71,12,.054,.62,brass);
+      for(let j of [-4,-1.37,1.37,4]){
+        const v=group(g,s*5.64,0,j);
+        cylinder(v,0,2.08,0,.52,4.17,.52,white);
+        for(let y of [.21,3.91]){
+          box(v,0,y,0,.77,.36,.77,band);cylinder(v,0,y+Math.sign(2-y)*.21,0,.68,.112,.68,brass);
+        }
+      }
+      for(let z of [-4.64,4.64])for(let x of [1.72,4.39]){
+        box(g,s*x,2.12,z,.39,4.23,.44,white);
+        box(g,s*x,3.94,z,.59,.23,.59,brass);
+        box(g,s*x,.42,z,.61,.84,.67,band);
+      }
+      for(let z of [-4.35,4.35]){
+        const v=group(g,s*3.68,2.93,z);
+        box(v,0,0,0,.76,2.38,.055,deep);
+        box(v,0,-1.15,0,.77,.058,.078,brass);
+        box(v,0,.11,0,.354,.354,.068,brass).setLocalEulerAngles(0,0,45);
+        box(v,0,.11,0,.233,.233,.079,deep).setLocalEulerAngles(0,0,45);
+        box(v,0,-.44,0,.027,.62,.064,brass);
+      }
+      box(g,s*1.06,1.33,-3.99,.28,2.65,.37,deep);
+      box(g,s*1.06,1.32,-3.79,.05,2.64,.044,brass);
+    }
+    box(g,0,2.11,4.74,2.98,4.23,.22,deep);
+    for(let r of [.87,1.07])ring(g,0,2.28,4.58,r,.035,brass);
+    box(g,0,2.26,4.53,.87,.87,.05,band).setLocalEulerAngles(0,0,45);
+    disk(g,0,2.26,4.47,.23,.044,brass,.26);
+    box(g,0,1.92,-4.32,2.96,3.85,.33,deep);
+    box(g,0,1.41,-4.128,1.91,2.82,.042,sky,.54);
+    disk(g,0,2.55,-4.115,.96,.05,sky,.54);
+    ring(g,0,2.57,-3.945,1.055,.26,deep,0,Math.PI);
+    ring(g,0,2.57,-3.786,1.055,.046,brass,0,Math.PI);
+    const door=group(g,0,0,-3.98);
+    box(door,0,1.3,0,1.86,2.6,.18,band);
+    disk(door,0,2.55,0,.93,.18,band);
+    for(let j=-4;j<=4;j++){
+      const d=2.53+Math.sqrt(.86-(.2*j)**2);
+      box(door,j*.2,d/2,.097,.017,d,.016,deep);
+    }
+    for(const y of [.26,2.07])box(door,0,y,.12,1.84,.09,.061,deep);
+    const seal=box(door,0,1.42,.162,.54,.54,.1,deep);
+    seal.setLocalEulerAngles(0,0,45);
+    const lock=box(door,0,1.42,.229,.326,.326,.055,brass,.25);
+    lock.setLocalEulerAngles(0,0,45);
+    let plates=[];
+    if(n<2)for(const side of [-1,1]){
+      const v=group(g,2*side,0,-2);
+      for(let i=0;i<3;i++)cylinder(v,0,[.075,.283,.477][i],0,[1.46,1.19,1.42][i],[.15,.269,.12][i],[1.46,1.19,1.42][i],i===1?white:deep);
+      const lamp=cylinder(v,0,.553,0,1.36,.047,1.36,brass,.13);
+      const gem=box(v,0,.31,.617,.173,.173,.071,brass,.22);
+      gem.setLocalEulerAngles(0,0,45);
+      if(n===1 && side===-1){
+        ring(g,-2,1.58,-2.33,.842,.066,brass);
+        for(let i=0;i<4;i++)ball(g,P(-2+.83*Math.sin(i*Math.PI/2),1.58+.83*Math.cos(i*Math.PI/2),-2.32),.148,shine,.36);
+      }
+      plates.push({lamp,gem});
+    }
+    const wheel=group(door,0,1.42,.32);ring(wheel,0,0,0,.434,.069,brass);
+    for(let j=0;j<3;j++)box(wheel,0,0,0,.91,.043,.05,brass).setLocalEulerAngles(0,0,60*j);
+    ball(wheel,P(0,.44,.054),.14,red);
+    if(n===2){
+      box(g,0,2.76,-3.69,.19,.44,.33,deep);
+      ring(g,0,hook.y,-3.63,.369,.147,'#452b17');
+      ring(g,0,hook.y,-3.55,.315,.108,'#ffb22b');
+      ring(g,0,hook.y,-3.485,.312,.038,'#fff38e');
+      for(const k of [-1,1])box(g,k*.5,hook.y,-3.54,.098,.098,.07,shine,.65).setLocalEulerAngles(0,0,45);
+    }
+    return {door,plates,lock,wheel};
+  }
+  function loadHall(n){
+    if(!tables[n].length){
+      const outer=group(reality,0,0,0);outer.name='Gallery '+n;
+      const data=hall(outer,n);
+      const inner=outer.clone();counterpart.addChild(inner);
+      // Index matched moving parts once during construction.
+      const links=new Map();
+      function map(a,b){links.set(a,b);a.children.forEach((v,i)=>map(v,b.children[i]))}
+      map(outer,inner);
+      for(let [g,second] of [[outer,false],[inner,true]]){
+        const find=v=>second?links.get(v):v;
+        const h={g,door:find(data.door),lock:find(data.lock),wheel:find(data.wheel),plates:data.plates.map(p=>({lamp:find(p.lamp),gem:find(p.gem)}))};
+        if(n===2)Object.assign(h,makeSnakeRoom(g));
+        if(n===3){
+
+
+          h.people=[lover(g,-1),lover(g,1)];
+          h.dust=Array.from({length:42},()=>ball(g,P(0,0,0),.049,shine,.41));
+
+        }
+        if(n===4)Object.assign(h,makeBossRoom(g));
+        tables[n].push(h);
+      }
+    }
+    tables.forEach((list,i)=>list.forEach(h=>h.g.enabled=i===n));
+    rooms=tables[n];
+  }
+
+  const keys=new Set();
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const facing=()=>({x:Math.sin(yaw),z:-Math.cos(yaw)});
+  const distance=p=>Math.hypot(x-p.x,z-p.z);
+  const atPlayer=()=>({x,z});
+  const tangent=(p,m=mirror)=>(p.x-m.x)*m.nz-(p.z-m.z)*m.nx;
+  const limit=p=>({x:clamp(p.x,-maxX,maxX),z:clamp(p.z,-maxZ,maxZ)});
+  const rootFor=inner=>inner?counterpart:reality;
+  const sockets=[{x:-2,z:-2},{x:2,z:-2}];
+  let mirror,inside,x,z,yaw,pitch,carry,seconds,clockPart,capturedSeconds;
+  let stage=-1,rooms=[],solids=[],aim=false,open=false,slideUp=0,time=0,msg='',msgTime=0,clue=0,heldClick=false;
+  let state={},debrief=0,barValue=0,barLabel='',onDesk=true;
+  const doorNear=()=>!inside&&Math.hypot(x,z+3.65)<1.84;
+  const itemOf=()=>stage===0?[statue,statueImage]:stage===1?[clock,clockImage]:[];
+  function notify(text,ms=2250){msg=text;msgTime=ms/1000}
+  function setText(id,text){const e=get(id);if(e.textContent!==text)e.textContent=text}
+  function meter(label,value){barLabel=label;barValue=clamp(value,0,1)}
+  function lightUp(){const v=get('veil');v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash')}
+  function changeSide(item,inner){
+    if(item.inner===inner)return;
+    item.root.reparent(rootFor(inner));item.inner=inner;
+    if(item===clockImage && !item.linked)item.face.draw(capturedSeconds,!inner,true);
+    if(item===clock)item.face.draw(seconds,inner);
+  }
+  function place(item,p,y){
+    item.x=p.x;item.z=p.z;item.y=y;item.root.setLocalPosition(p.x,y,p.z);
+    item.root.setLocalScale(1,1,1);item.root.setLocalEulerAngles(0,0,0);
+  }
+  function syncImages(){
+    const [original,copy]=itemOf();if(!copy||!copy.linked)return;
+    const point=original.root.getLocalPosition();
+    copy.root.enabled=!!mirror&&!original.inner&&signed(point)>.01;
+    if(!copy.root.enabled)return;
+    place(copy,point,point.y);
+    copy.root.setLocalScale(original.root.getLocalScale());
+    copy.root.setLocalRotation(original.root.getLocalRotation());
+  }
+  function closeMirror(){
+    mirror=null;aim=false;counterpart.enabled=false;
+    realMirror.frame.enabled=innerMirror.frame.enabled=reflectionCamera.camera.enabled=false;
+    imagePlayer.body.enabled=false;syncImages();
+  }
+  function resetItems(){
+    seconds=32400;capturedSeconds=seconds;clockPart=0;
+    for(const item of subjects){
+      item.linked=item.copy;changeSide(item,item.copy);
+      item.root.enabled=itemOf().includes(item)&&!item.copy;
+      const pedestal=item.kind==='时钟';
+      place(item,pedestal?sockets[1]:{x:0,z:-.55},pedestal?.578:.015);
+    }
+    clock.face.draw(seconds,false);clockImage.face.panel.render.material=linkedFace;
+  }
+  function nearItem(){
+    return itemOf().filter(o=>o!==carry && o.inner===inside && o.root.enabled && distance(o)<1.58)
+      .sort((a,b)=>distance(a)-distance(b))[0];
+  }
+  function slot(p){
+    return sockets.findIndex(s=>Math.hypot(p.x-s.x,p.z-s.z)<.15);
+  }
+  function occupied(i){
+    return itemOf().find(o=>o!==carry&&!o.inner&&o.root.enabled&&slot(o)===i);
+  }
+  function take(o){
+    if(!o)return;
+    if(stage===0&&slot(o)>=0&&!inside)state.tried=true;
+    carry=o;
+    if(o===clockImage && o.linked){
+      capturedSeconds=seconds;
+      o.face.panel.render.material=detachedFace;
+      o.face.draw(capturedSeconds,false,true);
+    }
+    o.linked=false;
+    updateCarry();syncImages();tone(440,.12);
+  }
+  function updateCarry(){
+    if(!carry)return;
+    changeSide(carry,inside);
+    const dir=facing(),step=inside?reflectVector(dir.x,dir.z):dir;
+    carry.root.setLocalScale(.44,.44,.44);
+    carry.root.setLocalEulerAngles(0,Math.atan2(-step.x,-step.z)*180/Math.PI,0);
+    carry.root.setLocalPosition(x+step.x*.535,.91,z+step.z*.535);
+  }
+  function dropSpot(){
+    const d=facing(),v=inside?reflectVector(d.x,d.z):d;
+    const p=limit({x:x+v.x*.98,z:z+v.z*.98});
+    const base=sockets.find(q=>Math.hypot(q.x-p.x,q.z-p.z)<.93||distance(q)<1.436);
+    return base||p;
+  }
+  function drop(){
+    const p=dropSpot(),i=slot(p);
+    if(p.z< -3.17&&Math.abs(p.x)<1.42)return notify('门前没有空位，换个方向放下。');
+    if(mirror && signed(p)<.3 && signed(atPlayer())>0)return notify('物件会卡在镜里，往后退一步。');
+    if(itemOf().some(o=>o!==carry&&o.inner===inside&&o.root.enabled&&Math.hypot(o.x-p.x,o.z-p.z)<.83))return notify('这里放不下了。');
+    place(carry,p,i===-1?.015:.578);carry=null;syncImages();tone(293,.21);
+    if(stage===1&&i===0&&!inside&&!correctClock(occupied(0)))notify('钟座没有响。短针要朝右，长针要笔直向上。',3400);
+  }
+  function correctClock(o){return !!o && (o.copy?(43200-capturedSeconds%43200)%43200:seconds%43200)===10800}
+  function tickClock(dt){
+    if(stage!==1||carry||open||state.ready||!keys.has('r'))return;
+    const o=nearItem();
+    if(!o){
+      if(mirror&&!inside&&Math.abs(signed(atPlayer()))<2.9)adjust(0,dt*.57);
+      return;
+    }
+    if(o===clockImage&&!o.linked){
+      clockPart+=dt*24;
+      if(clockPart>=1){capturedSeconds=(capturedSeconds+Math.floor(clockPart))%43200;clockPart%=1;clockImage.face.draw(capturedSeconds,!inside,true)}
+      return;
+    }
+    clockPart+=dt*24;
+    if(clockPart>=1){
+      seconds+=Math.floor(clockPart);clockPart%=1;
+      if(seconds>=54000)seconds=54000;
+      clock.face.draw(seconds,false);
+    }
+  }
+  function rewind(){
+    if(stage!==1)return;
+    // Restores the two clocks together if the player already separated them.
+    seconds=32400;capturedSeconds=seconds;clockPart=0;
+    if(!inside&&mirror&&state.initialMirror&&signed(atPlayer(),state.initialMirror)>.28)applyMirror({...state.initialMirror});
+    clock.face.draw(seconds,clock.inner);
+    if(!clockImage.linked)clockImage.face.draw(seconds,!clockImage.inner,true);
+    notify('时钟已复原。镜位允许时一并复原。');tone(330,.18);
+  }
+  function checkSlots(){
+    const done=[];
+    for(let i of [0,1]){
+      const o=occupied(i);
+      done[i]=stage===0?!!o:i===0&&correctClock(o);
+      for(const h of rooms){
+        const lit=h===rooms[0]?done[i]:stage===0&&itemOf().some(obj=>obj!==carry&&obj.inner&&obj.root.enabled&&slot(obj)===i);
+        const led=lit?material('#5af8ce',.42):material(stage===1&&i===1?ink:gold,.13);
+        h.plates[i].lamp.render.material=led;h.plates[i].gem.render.material=led;
+      }
+    }
+    if(!open&&stage<2&&!(stage===0?done[0]&&done[1]:done[0]))state.ready=false;
+    if((stage===0?done[0]&&done[1]:done[0])&&!open&&!training)armDoor(stage===0?'两边的插销都松开了。':'钟声响了三次。');
+  }
+  function armDoor(text){
+    if(state.ready||open)return;
+    state.ready=true;aim=false;release();
+    if(!inside)closeMirror();
+    notify(text+' 去门前按住 F 转动门轮。',4100);
+    chord([392,493,587],.15);
+  }
+  function blocked(){
+    return stage===4?'守门怪兽还在看守出口。':stage===2?'蛇守着门轮，先拿门前石台上的苹果。':
+      '门轮还锁着。'+['先在两座底座上各放一尊雕塑。','让左侧金环里的钟指向三点。','','他们还没有牵到手。'][stage];
+  }
+  function unlock(text){
+    if(open)return;
+    open=true;aim=false;notify(text,2850);keys.delete('f');heldClick=false;
+    if(!inside&&stage!==2)closeMirror();
+    chord(stage===1?[392,392,392]:[330,494,659],.28);
+  }
+  function renderDoor(dt){
+    const s=state,secondsNeeded=stage===2?6:2;
+    const turning=stage===2?(['throw','loose','return','tied'].includes(s.mode)):s.ready;
+    if(!open){
+      s.progress=doorNear()&&turning&&(keys.has('f')||heldClick)?Math.min(secondsNeeded,s.progress+dt):0;
+      if(s.progress>0)meter('转动门轮　'+s.progress.toFixed(1)+' / '+secondsNeeded+' 秒',s.progress/secondsNeeded);
+      if(s.progress>=secondsNeeded&&(stage!==2||s.mode==='tied'&&s.height>1.42&&Math.hypot(s.snake.x-.41,s.snake.z+3.12)>1.02))
+        unlock('门轮转到底了。'+(stage===4?'从石像左侧走出去。':'门开了。'));
+    }
+    slideUp=clamp(slideUp+(open?1:-1)*dt*.94,0,1);
+    for(const h of rooms){
+      h.door.setLocalPosition(0,3.65*slideUp*slideUp*(3-2*slideUp),-3.98);
+      h.wheel.setLocalEulerAngles(0,0,s.progress*720/secondsNeeded);
+      h.lock.render.material=material((open||turning)?'#5bffdb':gold,.31);
+    }
+  }
+  function interact(){
+    if(onDesk)return;
+    msgTime=0;
+    if(stage===4&&open)return notify('从怪兽石像左侧走出大门。');
+    if(open&&doorNear()&&slideUp>=.92)return load(stage+1);
+    if(open)return notify('出口已经打开，走到门前按 F。');
+    if(training)return;
+    if(carry)return drop();
+    if(stage!==2&&doorNear()&&(state.ready||stage>=2||!nearItem()||Math.abs(x)<.98)){
+      return notify(state.ready?'按住 F 两秒，转动门轮。':blocked());
+    }
+    if(stage<2){const o=nearItem();if(o)return take(o);return notify('靠近物件，再按 F 拿起。')}
+    if(stage===2)return snakeAction();
+    if(stage===3&&!inside&&nearLover()&&!state.finish){
+      state.tried=true;state.pushTime=.45;tone(110,.15);
+      return notify('你抵住石座用力推了推。它和地面连成了一整块。',3000);
+    }
+    if(stage>=3)toggleAim();
+  }
+
+  const spool={x:0,z:-1.06};
+  function makeSnakeRoom(g){
+    const snake=serpent(g),roll=makeCoil(g),fruit=apple(g);
+    const line=Array.from({length:16},()=>cylinder(g,0,0,0,1,1,1,'#995021',.1));
+    const plinth=group(g,spool.x,0,spool.z);
+    cylinder(plinth,0,.225,0,1,.45,1,'#2c5746');
+    cylinder(plinth,0,.468,0,1.12,.066,1.12,gold);
+    const glow=group(g,0,hook.y,-3.45);
+    for(const k of [-1,1])box(glow,k*.082,.55,0,.242,.048,.045,shine,.65).setLocalEulerAngles(0,0,k*38);
+    return {snake,roll,fruit,line,glow,plinth};
+  }
+  function nearHook(){return distance(hook)<1.72&&(!inside||signed(hook)>.03)}
+  function straighten(){
+    if(stage!==2||state.mode!=='feed')return;
+    if(inside){inside=false}x=0;z=-2.45;
+    if(z>1.35||Math.abs(x)>3.7){x=0;z=-2.45}
+    yaw=Math.PI;pitch=-.09;
+    applyMirror({x:clamp(x,-1.4,1.4),z:Math.min(1.62,z+2.1),nx:0,nz:-1});
+    release();notify('绳头仍在手里。镜子已对准门环，按 W 穿镜，在另一侧的金环前按 F。',4200);
+  }
+  function wireTip(who=atPlayer(),other=inside){
+    const p=other?reflect(who):who,v=facing();
+    return P(p.x+.46*v.x,1.10,p.z+.46*v.z);
+  }
+  function snakeAction(){
+    const s=state;
+    if(s.mode==='rack'&&doorNear())return notify(blocked());
+    if(s.mode==='rack'&&distance(spool)<1.8&&!inside){
+      s.mode='bag';tone(493,.15);notify('绳长 11 米，苹果拴在正中。按 G 抛出，靠近黄铜环可挂绳。',4200);return;
+    }
+    if(s.mode==='bag'&&!inside&&(nearHook()||doorNear())){
+      s.mode='feed';tone(520,.13);return notify('一端挂好了。你手里还握着另一端。');
+    }
+    if(s.mode==='feed'){
+      if(inside&&nearHook()){
+        let err=connection(mirror);
+        if(err)return notify(err+'。按 J 重新对准，绳头不会丢。',3700);
+        s.mode='tied';s.grace=8;s.bite=0;tone(660,.24);
+        return notify('两端已挂好。按 B 回到镜前，挂好后仍可移动镜子，走出后按 ] 拉紧绳子。',5000);
+      }
+      if(!inside&&nearHook())return notify('第一端已经挂好。背对门召镜，带着绳头穿过去。G 可松手。');
+      return notify(inside?'靠近镜中黄铜环。':'手里还剩一个绳头。');
+    }
+    if(doorNear()&&['tied','throw','loose','return'].includes(s.mode))return notify(s.mode==='tied'&&s.height<=1.42?'苹果太低。按 ] 推远镜子，拉紧绳子。':'按住 F 转动门轮，需要六秒。');
+    if(doorNear())return notify('蛇还守着门。靠近门轮上方的金环。');
+    notify(s.mode==='rack'?'蛇还盘在门口。门正前方的石台上有一卷绳。':'趁蛇离开时，在门前按住 F。');
+  }
+  function toss(){
+    const s=state;
+    if(inside&&s.mode==='feed'){inside=false;x=0;z=-2.45;release()}else if(inside)return notify('先回到现实。');
+    if(s.mode==='bag'){
+      const dir=facing(),p=limit({x:x+dir.x*7.4,z:z+dir.z*7.4});
+      s.from=wireTip();s.to=P(p.x,.21,p.z);
+      s.mode='throw';s.flight=0;s.bite=0;tone(265,.12);return;
+    }
+    if(s.mode==='feed'){
+      s.mode='loose';s.bite=-.62;notify('苹果掉在地上了！现在可以试着按住 F 转门轮。');return;
+    }
+    if(s.mode==='tied'){
+      s.mode='bag';s.progress=0;s.bite=0;notify('绳子已经收回。');return;
+    }
+    notify('先拿起带苹果的绳子。');
+  }
+  function moveTo(p,q,v){
+    const d=Math.hypot(p.x-q.x,p.z-q.z),f=Math.min(1,v/Math.max(.0001,d));
+    p.x+=f*(q.x-p.x);p.z+=f*(q.z-p.z);return d<=v+.015;
+  }
+  function poseSnake(o,s,yawV,height){
+    const {s:root,body,head}=o;root.setLocalScale(1.15,1.03,1.15);
+    root.setLocalPosition(s.x,0,s.z);root.setLocalEulerAngles(0,yawV,0);
+    head.setLocalPosition(0,height,.14);
+    for(let i=0;i<body.length;i++){
+      const a=i*.56+time*.8,r=.395-i*.031;
+      const b=body[i],v=i<9?.146+i*.021:lerp(.34,height,(i-9)/5);
+      const d=Math.min(.292,.171+i*.046);
+      b.setLocalPosition(i<9?Math.sin(a)*r:.083*Math.sin(time*4+i*.55),v,i<9?Math.cos(a)*r:.025*(i-9));
+      b.setLocalScale(d,d,d);
+    }
+  }
+  // A released rope has two equal spans under a central load. Once the fruit
+  // touches the floor, the unused length rests in a smooth loop on the floor.
+  function suspended(d){
+    const y=hook.y-Math.sqrt(Math.max(0,halfLength**2-d*d));
+    const center=P(hook.x-mirror.nx*d,Math.max(.205,y),hook.z-mirror.nz*d);
+    const line=[hook];
+    if(y<.205){
+      const vertical=hook.y-.205;
+      const run=Math.min(d*.98,Math.max(.02,d-(Math.sqrt(Math.max(0,halfLength**2-vertical**2))-d)*.8));
+      let first=between(hook,center,d>.001?run/d:0);first.y=.205;
+      const budget=halfLength-length(hook,first);
+      function tail(amp){
+        let a=[first],size=0;
+        for(let i=1;i<=12;i++){
+          const p=between(first,center,i/12),shift=amp*Math.sin(Math.PI*i/12);
+          p.x+=mirror.nz*shift;p.z-=mirror.nx*shift;
+          size+=length(a[i-1],p);a.push(p);
+        }return {a,size};
+      }
+      let lo=0,hi=3;
+      for(let i=0;i<13;i++){const mid=(lo+hi)/2;if(tail(mid).size>budget)hi=mid;else lo=mid}
+      line.push(...tail((lo+hi)*.5).a);
+    }else line.push(center);
+    return {center,line};
+  }
+  function snakeTick(dt){
+    const s=state,mode=s.mode,tied=mode==='tied';
+    let fruit=null,paths=[[],[]],safe=false;
+    const holding=mode==='bag'||mode==='feed';
+    if(mode==='feed'){
+      const tip=wireTip(),len=length(hook,tip);
+      s.left=Math.max(0,11-len);
+      // Pay out from a coil. Cut the straight strand exactly at the portal.
+      if(inside){
+        const k=clamp(signed(hook)/(signed(hook)-signed(tip)),0,1);
+        const joint=between(hook,tip,k);
+        const delta=tangent(joint)-clamp(tangent(joint),-width+.08,width-.08);
+        joint.x-=mirror.nz*delta;joint.z+=mirror.nx*delta;
+        const q=reflect(tip);paths=[[hook,joint],[joint,P(q.x,tip.y,q.z)]];
+      }else paths[0]=[hook,tip];
+      if(inside){
+        const joint=paths[0][1],a=length(hook,joint),b=length(joint,tip);
+        s.left=Math.max(0,11-a-b);
+        if(a+b>=halfLength)fruit=a>=halfLength?between(hook,joint,halfLength/a):between(joint,tip,(halfLength-a)/b);
+      }else if(len>=halfLength)fruit=between(hook,tip,halfLength/len);
+    }
+    if(tied){
+      const hanging=suspended(signed(hook));fruit=hanging.center;
+      paths=[hanging.line,hanging.line];s.height=fruit.y;safe=s.height>1.42;
+      if(!inside)s.grace=doorNear()&&s.progress>.1?0:Math.max(0,s.grace-dt);
+    }
+    if(mode==='loose'){
+      fruit=P(hook.x,.205,hook.z+.35);
+      const pts=[hook,fruit];
+      for(let i=1;i<=12;i++)pts.push(P(.045*i*Math.cos(i*1.2),.05,hook.z+.82+.045*i*Math.sin(i*1.2)));
+      paths[0]=pts;
+    }
+    if(mode==='throw'){
+      s.flight=Math.min(1,s.flight+dt*1.52);
+      fruit=between(s.from,s.to,s.flight);fruit.y+=5.45*s.flight*(1-s.flight);
+    }
+    const guard={x:.41,z:-3.12};
+    let high=.84+Math.sin(time*3)*.055;
+    const hungry=['throw','loose','tied'].includes(mode);
+    const target=hungry?fruit:guard;
+    let angle=Math.atan2(target.x-s.snake.x,target.z-s.snake.z)*180/Math.PI;
+    const at=moveTo(s.snake,target,(mode==='return'?10.5:3.65)*dt);
+    if(at&&hungry){
+      angle=0;
+      if(safe){high=.86+.41*Math.max(0,Math.sin(time*5.4));s.bite=0}
+      else if(!tied||(!inside&&s.grace<=0)){
+        if(mode!=='throw'||s.flight>=1)s.bite+=dt;
+        high=.57+.15*Math.cos(s.bite*6);
+        if(s.bite>(mode==='throw'?.32:.68)&&!open){
+          s.mode='return';tone(115,.25);notify('蛇一口就吞掉了苹果！它正在赶回来。',1600);
+        }
+      }
+    }
+    if(mode==='return'&&at&&!open){
+      s.mode='rack';s.progress=0;s.failed=true;
+      notify('蛇很快就吃完了苹果，门轮复位。试着用金环把苹果吊到它够不到的高度。',5800);tone(91,.38);
+    }
+    rooms.forEach((h,i)=>{
+      const path=paths[i];
+      h.line.forEach((node,j)=>{node.enabled=j+1<path.length;if(node.enabled)segment(node,path[j],path[j+1],.04)});
+      h.plinth.setLocalScale(1,mode==='rack'?1:.045,1);
+      h.glow.enabled=!open&&mode!=='tied';
+      h.glow.setLocalPosition(0,hook.y+.07*Math.sin(time*4),-3.45);
+      h.roll.enabled=mode==='rack'||holding;
+      if(holding){
+        const dir=facing(),v=inside?reflectVector(dir.x,dir.z):dir;
+        const scale=mode==='feed'?Math.max(.26,.73*Math.sqrt(s.left/11)):.73;
+        h.roll.setLocalPosition(x+.46*v.x,1.01,z+.46*v.z);h.roll.setLocalScale(scale,scale,scale);
+        h.roll.children.at(-1).enabled=!fruit;
+      }else{h.roll.setLocalPosition(spool.x,.517,spool.z);h.roll.setLocalScale(1,1,1);h.roll.children.at(-1).enabled=true}
+      const other=fruit&&inside&&mode==='feed'&&signed(fruit)<0;
+      h.fruit.enabled=!!fruit&&(tied||i===(other?1:0)||mode==='throw'||mode==='loose');
+      if(fruit){const q=other?reflect(fruit):fruit;h.fruit.setLocalPosition(q.x,fruit.y,q.z)}
+      poseSnake(h.snake,s.snake,angle,high);
+    });
+  }
+
+  function toggleAim(){
+    if(inside||stage<3)return;
+    if(!mirror)return notify('先召唤镜子，再按 R 靠近观察。');
+    aim=!aim;pitch=aim?0:-.115;
+  }
+  // Both palm centers must project through the aperture and be visible.
+  function palmView(p){
+    if(!mirror||signed(p)<.04||inside)return null;
+    const eye=camera.getPosition(),d=signed(eye);
+    if(d<=.055)return null;
+    const rp=reflect(p),w=P(rp.x,p.y,rp.z);
+    const k=d/(d+signed(p)),cross=between(eye,w,k);
+    if(Math.abs(tangent(cross))>width-.075||cross.y<.14||cross.y>2.79)return null;
+    const vecW=vec(w),ray=vecW.clone().sub(eye);
+    if(ray.dot(camera.forward)<.05)return null;
+    const scr=camera.camera.worldToScreen(vecW);
+    if(scr.x<14||scr.x>canvas.clientWidth-14||scr.y<12||scr.y>canvas.clientHeight-12)return null;
+    return {unit:ray.normalize(),depth:length(eye,w)};
+  }
+  const nearLover=()=>distance({x:-1.26,z:-.5})<1.87||distance({x:1.26,z:-2})<1.87;
+  const inScene=()=>stage===3&&state.finish&&!state.ready&&!open;
+  const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+  function handsTick(dt){
+    const s=state;
+    if(s.pushTime>0){
+      s.pushTime=Math.max(0,s.pushTime-dt);
+      const lean=Math.sin(s.pushTime*Math.PI/.45);
+      const who=x<0?-1:1;
+      player.body.setLocalPosition(x+(1.26*who-x)*.073*lean,0,z+((who<0?-.5:-2)-z)*.073*lean);
+    }
+    const a=palmView(P(-.22,1.57,-.5)),b=palmView(P(.22,1.57,-2));
+    s.visible=!!(a&&b);
+    const gap=s.visible?a.unit.distance(b.unit)*Math.min(a.depth,b.depth):9;
+    s.gap=gap;
+    if(!s.finish){
+      s.hold=gap<.108?s.hold+dt:0;
+      if(s.hold>=.88){
+        s.finish=true;msgTime=0;release();
+        chord([329.63,440,493.88,659.25],.27);
+      }
+    }else s.after+=dt;
+    const t=s.after;
+    const fade=ease((t-1.48)/1.45),smile=ease((t-4.17)/1.23);
+    rooms.forEach((h,idx)=>{
+      const reflected=idx===1;
+      h.people.forEach((v,i)=>{
+        const {o,head,fingers,halo,palm,lips,tears}=v,side=i===0?-1:1;
+        const close=reflected?ease((t-(i===0?.45:0))/.43):0;
+        const hope=reflected?0:smile;
+        head.setLocalEulerAngles(10-hope*15,-side*(46-hope*12),side*(6-hope*4));
+        lips.forEach((m,j)=>{
+          const u=(j-10)/10;
+          m.setLocalPosition(.07*u,-.123+(.069*hope-.029)*u*u,.231-.008*u*u);
+        });
+        tears.forEach((tear,k)=>{
+          tear.enabled=hope<.99;
+          tear.setLocalPosition((k?1:-1)*.103,-.085-hope*.096,.226-.04*hope);
+          const scale=1-hope;tear.setLocalScale(scale,scale,scale);
+        });
+        const near=reflected?clamp(1-gap/.37,0,1):0;
+        fingers.setLocalEulerAngles(0,side*(close*72+(!s.finish?near*12*Math.sin(time*5):0)),0);
+        halo.enabled=reflected&&(s.finish||gap<.27)&&t<1.57;
+        const radius=.36+near*.34+(s.finish?.23*Math.sin(t*2):0);
+        halo.setLocalScale(radius*.3,radius*.026,radius*.3);
+        o.enabled=!reflected||fade<1;
+        if(reflected&&fade>0&&!v.mats){
+          v.mats=o.findComponents('render').map(r=>{
+            const m=r.material.clone();m.blendType=pc.BLEND_NORMAL;m.depthWrite=false;
+            r.material=m;return m;
+          });
+        }
+        if(v.mats)for(const m of v.mats){m.opacity=1-fade;m.update()}
+      });
+      h.dust.forEach((d,i)=>{
+        const u=(t-1.32-(i%7)*.09)/1.57;
+        d.enabled=reflected&&u>0&&u<1;
+        if(d.enabled){
+          const side=i%2?1:-1;
+          d.setLocalPosition(side*1.26+Math.sin(i*5)*(.22+.7*u),.35+(i%11)*.15+u*1.37,(side===1?-2:-.5)+.35*Math.sin(i*4+u*2));
+          const r=.054*(1-u);d.setLocalScale(r,r,r);
+        }
+      });
+    });
+    if(t>=3.62&&!s.reveal){
+      s.reveal=true;lightUp();closeMirror();aim=true;chord([440,554,659],.38);
+    }
+    if(s.reveal&&!s.ready&&!open){
+      const zEye=Math.max(1.24,2.98/camera.camera.aspectRatio-.35)-.17*smile;
+      camera.setPosition(.37,1.82,zEye);camera.lookAt(0,1.58,-1.25);
+      player.body.enabled=false;
+      if(t>6.5){
+        yaw=Math.atan2(-x,z+1.25);pitch=-.095;
+        armDoor('两个人都笑了。');
+      }
+    }
+  }
+  function makeBossRoom(g){
+    const boss=gorgon(g),monster=guardian(g);
+    const rays=[0,1].map(()=>cylinder(g,0,0,0,1,1,1,shine,.6));
+    const spot=ball(g,P(0,0,0),.17,shine,.55);
+    return {boss,monster,rays,spot};
+  }
+  const distG=Math.hypot(4.38,3.28),vx=4.38/distG,vz=3.28/distG;
+  const source=P(-4.38+.48*vx,1.57,-.76+.48*vz),enemy=P(.84,1.57,-3.05);
+  function edgeDist(p,dx,dz){
+    return Math.min(Math.abs(dx)<1e-5?1e5:((dx<0?-5.58:5.58)-p.x)/dx,Math.abs(dz)<1e-5?1e5:((dz<0?-4.65:4.65)-p.z)/dz);
+  }
+  function beam(){
+    const limit=edgeDist(source,vx,vz);
+    const end=P(source.x+limit*vx,1.57,source.z+limit*vz);
+    if(!mirror||signed(source)<=0)return {end};
+    const dot=vx*mirror.nx+vz*mirror.nz;
+    if(dot>=-.0001)return {end};
+    const t=-signed(source)/dot;
+    const point=P(source.x+vx*t,1.57,source.z+vz*t);
+    if(t<0||t>limit||Math.abs(tangent(point))>=width-.016)return {end};
+    const d=reflectVector(vx,vz),k=edgeDist(point,d.x,d.z);
+    const target=clamp((enemy.x-point.x)*d.x+(enemy.z-point.z)*d.z,0,k);
+    const miss=Math.hypot(enemy.x-point.x-d.x*target,enemy.z-point.z-d.z*target);
+    const hit=miss<=.47;
+    const dest=hit?target:k;
+    return {end:point,bounce:P(point.x+d.x*dest,point.y,point.z+d.z*dest),hit,miss};
+  }
+  function bossTick(dt){
+    const s=state,b=beam();
+    if(!s.dead&&!s.stun)s.cycle=(s.cycle+dt)%7;
+    const danger=s.cycle>=4.8&&!s.dead&&!s.stun;
+    const warn=s.cycle>=3.3&&!danger&&!s.dead&&!s.stun;
+    s.danger=danger;s.warn=warn;s.aimed=!!b.hit;s.beam=b;
+    const d=facing(),len=Math.max(.001,distance(source));
+    let looking=!inside&&(d.x*(source.x-x)+d.z*(source.z-z))/len>.926&&Math.abs(pitch)<.41;
+    if(looking&&mirror&&signed(atPlayer())*signed(source)<0){
+      const q=between(P(x,1.57,z),source,signed(atPlayer())/(signed(atPlayer())-signed(source)));
+      if(Math.abs(tangent(q))<width)looking=false;
+    }
+    s.look=looking;
+    if(s.stun>0){
+      s.stun=Math.max(0,s.stun-dt);
+      if(!s.stun){
+        yaw=Math.atan2(x-source.x,source.z-z);pitch=-.08;aim=false;s.cycle=.1;
+        notify('已背对她，镜位保留。',1700);
+      }
+    }else if(danger&&looking){
+      s.stare+=dt;
+      if(s.stare>.42){
+        s.stun=1.45;s.stare=0;aim=false;tone(77,.73);notify('目光相接，你化成了石头。',1600);
+      }
+    }else{
+      s.stare=0;
+      if(danger&&b.hit&&!s.dead){
+        s.dead=true;s.after=0;chord([246,164,82],.12);notify('守门怪兽被自己的女神石化了。');
+      }
+    }
+    if(s.dead)s.after+=dt;
+    if(!s.dead)meter(s.stun?'石化中…':danger?'睁眼　避开直视':warn?'她快睁眼了':'闭眼　调整镜面',s.stun?s.stun/1.45:danger?(7-s.cycle)/2.2:s.cycle/4.8);
+    canvas.style.filter=s.stun?'grayscale(1) contrast(.8)':danger&&looking?'sepia(.85)':'';
+    for(const h of rooms){
+      h.boss.eyes.forEach(eye=>eye.setLocalScale(1,danger?1:warn?.41:.048,1));
+      const tint=material(danger?'#ff492d':b.hit?'#65ffd2':'#ffbe5b',.73);
+      for(let i=0;i<2;i++){
+        const ray=h.rays[i];ray.enabled=!s.dead&&(!i||!!b.bounce);
+        if(!ray.enabled)continue;
+        ray.render.material=tint;segment(ray,i?b.end:source,i?b.bounce:b.end,danger?.086:.029);
+      }
+      const u=b.bounce||b.end;
+      h.spot.enabled=!s.dead;h.spot.render.material=tint;h.spot.setLocalPosition(u.x,u.y,u.z);
+      h.monster.o.enabled=true;
+      h.monster.core.setLocalPosition(0,1.57+(s.dead?0:.034*Math.sin(time*3)),0);
+      if(h.stone!==s.dead){
+        h.stone=s.dead;h.parts=h.parts||h.monster.o.findComponents('render').map(r=>[r,r.material]);
+        h.parts.forEach(([r,m])=>r.material=s.dead?material('#9eaaa9'):m);
+      }
+    }
+    if(s.after>.84&&!s.ready&&!open&&!inside){yaw=0;pitch=-.12;armDoor('守门怪兽化成了石像。')}
+    if(open&&slideUp>=.92&&!inside&&Math.abs(x)<1.17&&z< -3.42)load(stage+1);
+  }
+
+  function applyMirror(m){
+    mirror=m;counterpart.enabled=true;if(stage===0){state.called=true;msgTime=0}
+    const angle=Math.atan2(m.nx,m.nz)*180/Math.PI;
+    const origin=reflect({x:0,z:0});
+    counterpart.setLocalPosition(origin.x+worldOffset,0,origin.z);
+    counterpart.setLocalEulerAngles(0,2*angle,0);
+    counterpart.setLocalScale(1,1,-1);
+    realMirror.frame.setPosition(m.x,0,m.z);
+    innerMirror.frame.setPosition(m.x+worldOffset,0,m.z);
+    for(const frame of [realMirror.frame,innerMirror.frame]){
+      frame.setEulerAngles(0,angle,0);frame.enabled=true;
+    }
+    
+    
+    msgTime=0;
+    syncImages();posePlayers();updateView();
+  }
+  function fits(m){
+    return Math.abs(m.x)<maxX-.1 && Math.abs(m.z)<maxZ-.1 && Math.abs(m.x)+(width+.14)*Math.abs(m.nz)<5.94 &&
+      Math.abs(m.z)+(width+.14)*Math.abs(m.nx)<4.94;
+  }
+  function connection(m){
+    const d=signed(hook,m);
+    if(d<.08)return '让镜子正面朝向挂钩';
+    if(Math.abs(tangent(hook,m))>width-.17)return '转动镜子，让两钩连线穿过镜框';
+    if(d>halfLength+.0001)return '绳长不足，拉近镜子再试';
+    return '';
+  }
+  function summon(){
+    if(inside)return notify('先从镜中返回现实');
+    if(stage===2 && state.mode==="tied")return notify('方向键推镜，或按 G 解绳后重新召唤');
+    const dir=facing();
+    for(let d=2.1;d>.45;d-=.05){
+      const m={x:x+dir.x*d,z:z+dir.z*d,nx:-dir.x,nz:-dir.z};
+      if(fits(m)){if(stage===1)state.initialMirror={...m};applyMirror(m);tone(587,.28);return;}
+    }
+    notify('镜框会穿墙，换个方向或退后一步');
+  }
+  function adjust(push,rotation,dx=0,dz=0){
+    if(!mirror || inside)return;
+    const angle=Math.atan2(mirror.nx,mirror.nz)+rotation;
+    const m={x:mirror.x+dx-mirror.nx*push,z:mirror.z+dz-mirror.nz*push,nx:Math.sin(angle),nz:Math.cos(angle)};
+    if(stage===2 && state.mode==="tied" && !rotation && signed(hook,m)>halfLength){
+      const excess=signed(hook,m)-halfLength;
+      m.x+=m.nx*excess;m.z+=m.nz*excess;
+    }
+    if(!fits(m))return notify('镜框已到墙边',700);
+    if(signed(atPlayer(),m)<.28)return notify('请站在镜子正面，留出移动空间',900);
+    if(stage===2 && state.mode==="tied" && connection(m))return notify(connection(m),850);
+    applyMirror(m);
+    if(training){
+      for(const k of drills)if(keys.has(k[0])&&((k[0].length===1&&rotation)||(k[0].length>1&&(dx||dz))))state.practice[k[0]]=true;
+    }
+  }
+  function dismiss(){
+    if(inside)return notify('镜中保留出口，回到现实后再收镜');
+    if(stage===2 && state.mode==="tied")return notify('按 G 解开绳子后即可收镜');
+    closeMirror();
+  }
+  function turn(){aim=false;yaw+=Math.PI;pitch=-.09}
+  function returnToFrame(){aim=false;
+    if(!inside)return;
+    x=mirror.x+mirror.nx*.69;z=mirror.z+mirror.nz*.69;
+    yaw=Math.atan2(mirror.nx,-mirror.nz);pitch=-.08;
+    notify('向前走，返回现实',1000);
+  }
+  function slide(end){
+    if(stage===2&&state.mode==='rack'&&distance(spool)>.66&&Math.hypot(end.x-spool.x,end.z-spool.z)<.67)return atPlayer();
+    for(const [cx,cz,w,d] of solids){
+      if(Math.abs(end.x-cx)>=w||Math.abs(end.z-cz)>=d)continue;
+      if(Math.abs(x-cx)>=w)end.x=cx+Math.sign(x-cx)*w;
+      else if(Math.abs(z-cz)>=d)end.z=cz+Math.sign(z-cz)*d;
+    }
+    return end;
+  }
+  function move(dt){
+    let travel=0;
+    const key=k=>Number(keys.has(k));
+    yaw+=(key('e')-key('q'))*dt*(keys.has('shift')?.68:aim?1.17:2.06);
+
+    const dir=facing();
+    const right=key('d')-key('a'),forward=key('w')-key('s');
+    if((!training||state.practice.exited||mirror&&!nextDrill())&&(forward||right)){
+      const speed=dt*(keys.has("shift")?1.04:aim?1.65:3.25)/Math.hypot(right,forward);
+      const dx=(dir.x*forward-dir.z*right)*speed,dz=(dir.z*forward+dir.x*right)*speed;
+      const step=inside?reflectVector(dx,dz):{x:dx,z:dz};
+      let end=slide(limit({x:x+step.x,z:z+step.z}));
+      if(stage===2&&state.mode==="feed"&&inside&&length(hook,wireTip(end))>11.001&&length(hook,wireTip(end))>length(hook,wireTip())&&!(inside&&distance(hook)<2)){
+        end=atPlayer();notify('绳长已尽。按 J 从门前重新对准，或按 G 松手。',1700);
+      }
+      if(mirror){
+        const before=signed(atPlayer()),after=signed(end);
+        if(before*after<=0 && before!==after){
+          const t=before/(before-after);
+          const onPlane={x:x+t*(end.x-x),z:z+t*(end.z-z)};
+          const offset=Math.abs(tangent(onPlane));
+          if(before>0 && offset<width-.12){
+            if(stage===2&&state.mode==='feed'&&!inside&&connection(mirror)){
+              notify(connection(mirror)+'。按 J 自动对准，再穿镜。',2600);return;
+            }
+            end=reflect(end);
+            const nudge=Math.max(0,.008-signed(end));
+            end.x+=nudge*mirror.nx;end.z+=nudge*mirror.nz;
+            inside=!inside;
+            if(training){
+              if(inside)state.practice.entered=true;
+              else if(state.practice.entered)state.practice.exited=true;
+              release();
+            }
+            aim=false;msgTime=0;lightUp();tone(inside?493:330,.25);
+          }else if(offset<width+.12 || inside)end=atPlayer();
+        }
+      }
+      travel=Math.hypot(x-end.x,z-end.z);
+      x=end.x;z=end.z;
+    }
+    const push=key(']')-key('['),rotation=key('c')-key('z');
+    const side=key('arrowright')-key('arrowleft'),depth=key('arrowup')-key('arrowdown');
+    if(!open&&!state.finish&&!state.dead&&(push||rotation||side||depth)){
+      const v=dt*(keys.has('shift')?.34:1.67)/Math.max(1,Math.hypot(side,depth,push));
+      if(!mirror)notify('按 M 召唤，再用方向键推镜。',750);
+      else if(inside)notify('从镜中回到现实后才能推镜。',750);
+      else adjust(push*v,rotation*dt*(keys.has('shift')?.136:.57),v*(dir.x*depth-dir.z*side),v*(dir.z*depth+dir.x*side));
+    }
+    tickClock(dt);posePlayers(dt,travel);updateCarry();syncImages();
+  }
+
+  const names=['双生像','三点整','蛇与苹果','一步之遥','美杜莎'];
+  const goals=['打开大门','调整时钟至三点','引导蛇的欲望','让俄尔普斯和欧律狄特再次牵手','越过守门怪兽，离开冥界'];
+  const tips=[
+    ['靠近橙色雕塑按 F。靠近任一空台再按 F。另一座空台也需要一尊。','站在两台之间偏前，背对雕塑，按 M。走入镜面，在镜中取下雕塑。','按 B 后向前走出，按 X 收镜，把带出的雕塑放在另一座台上。'],
+    ['靠近外钟可拨动秒针。要是短针对着另一边就好了。','背对右台召镜，看看镜中短针指向哪边。两只钟可用 U 重新上弦。','带出镜中钟，放到左侧金环内。若原件占着金环，先搬走原件。'],
+    ['蛇回来得太快了。想让它一直惦记苹果，就得让它够不着。门上有个黄铜环。','拿绳后到门边按 F。背对挂钩，在中线上召镜，让两个挂钩相距不到 11 米。拿着绳头穿镜。','走到镜中门前按 F，按 B 再向前走出。按住 ] 推到绳子绷直。走到现实门前按住 F 六秒。'],
+    ['俄尔普斯和欧律狄特再也不能靠近彼此了。换个角度看他们的手。','回到本关起点，按 T 转身、M 召镜、R 观察。让两只手都在镜框里。','在起点按 Z 让两只手靠近。按住 Shift 微调，看到手指弯曲时停一下。掌心重合后停一下。'],
+    ['她睁眼时，正面盯着她会被石化。盯着倒影就安全了。','重试本关后，在起点按 T、M、R。找到金线撞上镜面的地方，旋转镜子改变去向。','从初始镜位按 C 转镜，反射线命中独眼怪兽时会变成薄荷绿。保持角度，等她睁眼。']
+  ];
+  const specials=['V 举起右手，观察红色袖标。每件原物的倒影只能取出一次。','靠近钟按住 R 拨秒针。离开钟，在镜前按住 R 转镜。U 复原时钟，并在空间允许时恢复初始镜位。','拿到绳后 G 抛出，挂了一端时 G 松手，两端挂好后仍能移动镜子。斜放时若绳子卡在镜框，按 J 重新对准。门轮需要连续转动六秒。','点击俄尔普斯或按 G 聆听。靠近石座按 F 尝试推动。按 R 观察，让镜中的两只手重合，短暂停留。按住 Shift 微调镜面。','R 切换观察视角。金线预告目光的路径，睁眼时会变红。按住 Shift 微调镜面。'];
+  const scripts=[
+    ['检测到两个底座。建议依次把雕塑放上去，确保每个底座都使用过。','我一拿起来，第一个就弹回去了。','很抱歉。我把“同时放着”理解成了“都放过”。','那还有别的办法吗？','抱歉。请再准备一尊完全一样的雕塑。'],
+    ['你可以拨动秒针。每转一圈，分针就会前进一格。坚持下去，总能到三点。','你算过要拨多少圈吗？','抱歉，还需要三百六十圈。我可以陪你计数。','你觉得我有这么多时间？','抱歉。为了节约时间，我将不再逐圈播报。'],
+    ['建议把苹果扔到离门最远的地方。趁蛇追过去，立刻转动门轮。','它吃完苹果跑得更快，怎么办？','很抱歉。我只算了它去的时候有多快。','开门要花多久，你算了吗？','抱歉，我漏算了你开门的六秒。'],
+    ['只差一步了。把左边那座雕像推过去试试。','推不动。','抱歉，我把石座当成可以搬动的底座了。','还有别的建议吗？','抱歉，我可以把“只差一步”改成“近在咫尺”。'],
+    ['只要一直背对美杜莎，就一定不会与她对视。','可守门怪兽还挡在那里。','很抱歉，我的建议只保证你不会变成石头。','那这扇门呢？','抱歉。我确认了一下，门确实还关着。']
+  ];
+  let sound=true,audio=null;
+  function wake(){
+    if(!sound)return;
+    try{audio=audio||new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
+  }
+  function tone(hz,t=.22,delay=0){
+    if(!sound||!audio)return;
+    const start=audio.currentTime+delay,o=audio.createOscillator(),vol=audio.createGain();
+    o.type='sine';o.frequency.value=hz;
+    vol.gain.setValueAtTime(.0001,start);vol.gain.exponentialRampToValueAtTime(.063,start+.012);
+    vol.gain.exponentialRampToValueAtTime(.0001,start+t);
+    o.connect(vol);vol.connect(audio.destination);o.start(start);o.stop(start+t+.03);
+  }
+  function chord(notes,step){notes.forEach((n,i)=>tone(n,.72,step*i))}
+  const panel=get('dialog'),input=get('say'),log=get('chatlog');
+  let thread=[],pending=null,unread=false,training=false;
+  const apiBox=get('apiBox'),apiKey=get('apiKey'),apiUrl=get('apiUrl'),apiModel=get('apiModel');
+  let personal=null,deferredLimit=null,cooldown=null;
+  function updateApi(){
+    if(cooldown&&cooldown.until<=Date.now())cooldown=null;
+    setText('apiStatus',personal?'个人 API · '+personal.model+' · '+new URL(personal.url).hostname:
+      !cooldown?'发送给 DeepSeek · 最近五轮对话和关卡进度':
+      cooldown.scope==='minute'?'发送较快，稍后可重试 · 预设回复':'今日 API 调用已达限制 · 预设回复');
+  }
+  function showApi(form,title,note){
+    setText('apiTitle',title);setText('apiNote',note);
+    get('apiChoices').hidden=form;get('apiForm').hidden=!form;
+    get('apiError').hidden=true;get('apiReset').hidden=!personal;
+    apiKey.value='';
+    if(form){
+      apiUrl.value=personal?.url||'https://api.deepseek.com';
+      apiModel.value=personal?.model||'deepseek-flash';
+    }
+    if(!apiBox.open){pause();apiBox.showModal()}
+    (form?apiKey:get('apiLater')).focus();
+  }
+  function showLimit(info){
+    const minute=info.scope==='minute';
+    const retry=Math.max(1,Math.ceil((info.until-Date.now())/1000));
+    const reset=new Date(info.until).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    showApi(false,minute?'消息发送过快':'今日 API 调用已达限制',
+      (minute?'同一 IP 每分钟最多 50 次，约 '+retry+' 秒后可重试。':
+      (info.scope==='site_day'?'全站今日 500 次公共调用已用完。':'当前 IP 今日 200 次公共调用已用完。')+'预计在本地时间 '+reset+' 恢复。')+
+      '本次已使用预设回复，你可以继续游戏，也可以接入自己的 API。');
+  }
+  function settings(){
+    if(pending)return;
+    showApi(true,personal?'更换个人 API':'接入个人 API',
+      '支持允许浏览器跨域请求的 OpenAI 兼容接口。可填基础地址或完整的 /chat/completions 地址。');
+  }
+  function changeProvider(config){
+    personal=config;
+    thread=[];log.replaceChildren();deferredLimit=null;
+    bubble(personal?'已切换到个人 API。发送消息后会使用你的额度。':'已清除个人密钥，切回公共 API。');
+    get('starter').hidden=false;updateApi();apiKey.value='';apiBox.close();input.focus();
+  }
+  function endpoint(value){
+    const u=new URL(value.trim());
+    if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.origin===location.origin)
+      throw Error('url');
+    u.pathname=u.pathname.replace(/\/+$/,'');
+    if(!u.pathname.endsWith('/chat/completions'))u.pathname=u.pathname.replace(/\/+$/,'')+'/chat/completions';
+    return u.href;
+  }
+  get('apiSettings').onclick=settings;get('apiOwn').onclick=settings;
+  get('apiReset').onclick=()=>changeProvider(null);
+  apiBox.onclose=()=>{apiKey.value='';if(!panel.hidden)input.focus()};
+  get('apiLater').onclick=get('apiClose').onclick=()=>{apiKey.value='';apiBox.close()};
+  get('apiForm').onsubmit=e=>{
+    e.preventDefault();
+    const invalid=msg=>{setText('apiError',msg);get('apiError').hidden=false};
+    let url;
+    try{url=endpoint(apiUrl.value)}catch{return invalid('请填写服务商的 HTTPS 接口地址，不要附加账户、密钥、参数或片段。')}
+    const key=apiKey.value.trim(),model=apiModel.value.trim();
+    if(!model||!key||!/^[\x21-\x7e]+$/.test(key))return invalid('请检查模型名称和密钥，密钥中不能有空格。');
+    changeProvider({url,key,model});
+  };
+  async function directChat(config,text,past,signal){
+    const context='你是编辑部指派给编辑的 AI 助手，帮忙把希腊神话小说改成幸福结局。编辑进入书里，扮演一位来冥界寻找救赎的俄尔普斯派信徒。你只读得到稿件简报，看不见现场，也不知道自己有实体。像赶稿的同事一样用一两句中文回应，不主动给出完整解法，不虚构按键。当前关卡《'+names[stage]+'》，目标是'+goals[stage]+'。'+
+      ['只有一尊雕塑和两座底座。','左侧金环需要三点的时钟。','蛇在守门，门轮要转六秒。'+(state.failed?'蛇刚才很快吞掉了苹果。':''),'俄尔普斯与欧律狄特的手差一点就能碰到。'+(state.tried?'雕像推不动。':''),'美杜莎坐在房间一侧，独眼怪兽挡在门前。'][stage]+
+      (open?'门已开。':state.ready?'任务已完成，去门前按住 F 两秒。':'门还关着。');
+    const body={model:config.model,messages:[{role:'system',content:context},...past,{role:'user',content:text}],stream:false,max_tokens:240};
+    if(new URL(config.url).hostname==='api.deepseek.com')body.thinking={type:'disabled'};
+    const res=await fetch(config.url,{method:'POST',redirect:'error',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',signal,
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+config.key},body:JSON.stringify(body)});
+    if(!res.ok)throw Error(String(res.status));
+    const data=await res.json(),reply=data?.choices?.[0]?.message?.content;
+    if(typeof reply!=='string'||!reply.trim())throw Error('format');
+    return reply.trim();
+  }
+
+  function clearTalk(){
+    if(apiBox.open)apiBox.close();
+    if(pending)pending.abort();get('apiSettings').disabled=false;
+    pending=null;thread=[];unread=false;input.value='';log.replaceChildren();
+    hideChat();get('ask').classList.remove('unread');setText('send','发送');get('send').disabled=false;
+  }
+  function bubble(text,me=false){
+    const line=document.createElement('div');
+    if(me)line.className='you';
+    line.textContent=text;log.append(line);log.scrollTop=log.scrollHeight;return line;
+  }
+  function hideChat(){
+    input.blur();panel.hidden=true;release();
+  }
+  function talk(){
+    if(onDesk||inScene()||verse.open)return;
+    if(!panel.hidden){hideChat();return}
+    pause();unread=false;get('ask').classList.remove('unread');panel.hidden=false;msgTime=0;tutorial();
+    if(!log.children.length)bubble(stage===0?'您好，您也进到手稿里了吗？我还在。您面前有什么？':'您好，我还在。稿子读到哪里了？');
+    get('starter').hidden=!!thread.length;
+    setText('starter',['一尊雕塑，两座底座，怎么办？','怎么把时钟调到三点？','蛇守着门，怎么办？','这两个人是谁？','怎么安全离开这里？'][stage]);
+    setText('leave',stage===0&&!state.called?'返回游戏，按 T 转身、M 召镜':'回到游戏');
+    log.scrollTop=log.scrollHeight;input.focus();updateApi();if(deferredLimit){const info=deferredLimit;deferredLimit=null;if(info.until>Date.now())showLimit(info)}
+  }
+  function backup(t){
+    if(/镜子|召唤|看见我/.test(t))return '我这里只收到您的消息。您那边多了什么？';
+    if(/领导|改稿|改结局/.test(t))return '领导希望今天下午交一份幸福结局的修改稿。怎么改，还得由您决定。';
+    if(stage===4&&/赫拉克勒斯|赫尔墨斯/.test(t))return '那是赫尔墨斯提醒赫拉克勒斯的话。您扮演的还是那位信徒。';
+    if(stage===3&&/是谁|什么人/.test(t))return '是俄尔普斯和欧律狄特。他曾为了妻子来到冥界。';
+    return scripts[stage][Math.min(4,thread.length-1)];
+  }
+  async function submit(text){
+    if(!text||pending||panel.hidden||onDesk)return;
+    const ctrl=new AbortController();pending=ctrl;
+    const past=thread.slice(-10);
+    thread.push({role:'user',content:text});bubble(text,true);input.value='';
+    const line=bubble('正在回复……');get('starter').hidden=true;
+    get('send').disabled=true;setText('send','等待中');
+    state.asked=true;tutorial();const timer=setTimeout(()=>ctrl.abort(),27000);
+    let result,prefix='',notice=null;
+    const config=personal;
+    get('apiSettings').disabled=true;
+    try{
+      updateApi();
+      if(config)result=await directChat(config,text,past,ctrl.signal);
+      else if(cooldown)prefix='〔预设回复〕 ';
+      else{
+        const res=await fetch('https://mirror-of-orpheus.branchingparsnip1.chatgpt.site/play-chat',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+          body:JSON.stringify({text,level:stage,history:past,activity:{open,ready:!!state.ready,inside,tried:!!state.tried,failed:!!state.failed,stone:!!state.dead,held:!!carry,turned:stage===1&&seconds!==32400,hand:!!state.finish}})});
+        const data=await res.json();
+        if(res.status===429&&['minute','site_day','ip_day'].includes(data.scope)){
+          notice={scope:data.scope,until:Date.now()+Math.max(1,Number(data.retryAfter)||60)*1000};
+          prefix='〔预设回复〕 ';
+        }else if(!res.ok||!data.reply)throw Error();
+        else result=data.reply;
+      }
+    }catch(err){
+      if(pending!==ctrl)return;
+      const why=({'401':'密钥校验失败','403':'服务拒绝访问','429':'个人 API 已限流','402':'个人余额不足','400':'请检查模型和请求格式','404':'请检查接口地址和模型名',format:'返回格式不兼容'})[err.message];
+      prefix=config?'〔个人 API · '+(why||(ctrl.signal.aborted?'请求超时':'请检查地址、网络和跨域权限'))+'，使用预设回复〕 ':'〔离线预设〕 ';
+    }finally{clearTimeout(timer)}
+    if(pending!==ctrl)return;
+    if(!result)result=backup(text);
+    pending=null;thread.push({role:'assistant',content:result});line.textContent=prefix+result;
+    get('apiSettings').disabled=false;
+    if(notice){
+      cooldown=notice;updateApi();
+      if(panel.hidden)deferredLimit=notice;else showLimit(notice);
+      setTimeout(()=>{if(cooldown===notice)updateApi()},Math.max(0,notice.until-Date.now())+100);
+    }
+    get('send').disabled=false;setText('send','发送');log.scrollTop=log.scrollHeight;
+    if(panel.hidden){unread=true;get('ask').classList.add('unread');if(!inScene())notify('AI 已回复　·　I 查看',2500)}
+    if(!inScene())tone(705,.12);
+  }
+  get('chatForm').onsubmit=e=>{e.preventDefault();submit(input.value.trim())};
+  get('starter').onclick=()=>{submit(get('starter').textContent);input.focus()};
+  get('leave').onclick=hideChat;
+  const drills=[['arrowup','↑ 前推'],['arrowdown','↓ 拉近'],['arrowleft','← 左移'],['arrowright','→ 右移'],['z','Z 左转'],['c','C 右转']];
+  function nextDrill(){return drills.find(([k])=>!state.practice[k])}
+  function practiceStep(){
+    const p=state.practice;
+    if(inside)return ['04　走出镜子',facing().x*mirror.nx+facing().z*mirror.nz>.75?'按 W 穿回现实':'按 T 转身，按 W 穿回现实','找不到镜面时，按 B 回到镜前，再按 W 走出。'];
+    if(p.exited)return ['05　寻找提示','按 H 打开「操作与提示」','卡住时，点里面的「给我一点提示」。'];
+    if(!mirror)return ['01　召唤镜子',facing().z<.4?'按 T 背对雕塑，再按 M 召唤镜子':'按 M 召唤镜子','同一个 AI 助手可以化成镜子，也能按 I 聊天。'];
+    const next=nextDrill();
+    if(next){
+      const rotate=next[0].length===1;
+      const group=rotate?drills.slice(4):drills.slice(0,4);
+      return [rotate?'02　旋转镜面':'02　移动镜子','轻按 '+next[1]+'镜子',group.map(([k,desc])=>(p[k]?'✓ ':'○ ')+desc).join('　')];
+    }
+    return ['03　走入镜子','面向镜面，按 W 走进镜中','Q / E 或拖动鼠标转向。镜子偏了可按 M 重新召唤。'];
+  }
+  function lessonText(){return practiceStep()[1]}
+  function tutorial(){
+    const show=training&&stage===0&&!open&&!onDesk;
+    get('lesson').hidden=!show||!panel.hidden;
+    get('hint').hidden=show;
+    get('summon').classList.toggle('active',show&&!mirror&&panel.hidden);
+    get('manual').classList.toggle('active',show&&!!state.practice.exited&&panel.hidden);
+    if(!show)return;
+    const [step,action,detail]=practiceStep();
+    setText('practiceStep',step);setText('instruction',action);setText('learnNote',detail);
+  }
+  function clickOrpheus(e){
+    if(stage!==3||onDesk||inside||state.finish||aim||!panel.hidden)return;
+    const bounds=canvas.getBoundingClientRect();
+    const a=camera.camera.worldToScreen(new pc.Vec3(-1.26,1.12,-.5));
+    const b=camera.camera.worldToScreen(new pc.Vec3(-1.26,2.15,-.5));
+    const size=Math.abs(a.y-b.y);
+    if(a.z>0&&size>2&&Math.abs(e.clientX-bounds.left-a.x)<size*.59&&Math.abs(e.clientY-bounds.top-a.y)<size*1.1)listen();
+  }
+  function tipText(){
+    if(!open&&state.ready)return doorNear()?'按住 F 两秒，转动门轮':'任务已完成　·　到门前按住 F 两秒';
+    if(training)return '';
+    if(!open&&stage!==2&&doorNear()&&!carry&&Math.abs(x)<.98)return blocked();
+    if(open&&stage===4)return '从石像左边走出去';
+    if(open)return doorNear()?'F　穿过门扉':'走到打开的门前，按 F 继续';
+
+    if(carry)return inside?'F 放下　·　B 回到镜前，再走出去':slot(dropSpot())>=0?'F　放到圆台上':'F 放下　·　靠近圆台可以摆上去';
+    if(stage<2){
+      const o=nearItem();
+      if(o)return 'F　拿起'+(o.copy?'镜中':'')+o.kind+(stage===1?'　·　按住 R 拨秒针　·　U 复原':'');
+      if(stage===1&&mirror&&!inside&&Math.abs(signed(atPlayer()))<2.9)return '按住 R 转镜　·　U 复原　·　走入镜面';
+      if(inside&&!itemOf().some(o=>o.root.enabled&&o.inner))return '这里没有可取的倒影。按 B 回镜前，穿出后换个镜位。';
+      if(inside)return '靠近镜中的'+(stage===0?'雕塑':'时钟')+'按 F　·　B 回到镜前';
+    }
+    if(stage===2){
+      const m=state.mode;
+      if(m==='rack')return doorNear()?blocked():!inside&&distance(spool)<1.8?'F　拿起苹果和绳子':'苹果和绳子在门正前方的石台上';
+      if(m==='bag')return !inside&&(nearHook()||doorNear())?'F 系在黄铜环上　·　G 抛出苹果':'G 抛出苹果　·　靠近门上的黄铜环';
+      if(m==='feed'){
+        if(mirror&&connection(mirror))return connection(mirror)+'　·　J 自动对准　·　G 松手';
+        if(inside&&nearHook())return 'F　挂上另一端';
+        if(inside)return state.left<.35?'绳子放尽了　·　J 重新对准':'走到镜中的金环前　·　J 重新对准　·　G 松手';
+        return mirror?'握着绳头走入镜中　·　J 对准　·　G 松手':'握住另一端　·　M 召镜　·　G 松手';
+      }
+      if(m==='tied'){
+        if(inside)return '按 B，再按 W 走出镜面。绳子系好后仍可推镜。';
+        if(state.height<=1.42)return '苹果仍然太低　·　按住 ] 推远镜子，或用方向键移动镜子';
+      }
+      return doorNear()?'按住 F　持续转动门轮':'回到门边按住 F 转动门轮';
+    }
+    if(stage>=3){
+      if(inside)return 'B 回到镜前，向前走回现实';
+      if(state.finish||state.dead)return stage===3?'他们握住了彼此的手。':'守门怪兽一动不动。';
+      if(stage===3&&nearLover()&&!state.tried&&!aim)return 'F 推动雕像　·　M 召唤镜子';
+      if(stage===4&&state.look)return 'T 转身　·　不要直视她睁开的眼睛';
+      if(mirror)return (aim?'R 退出观察':'R 观察')+'　·　方向键推镜　·　Z / C 转镜　·　Shift 微调';
+    }
+    if(!mirror)return stage===0&&!occupied(0)&&!occupied(1)?'WASD 移动　·　靠近雕塑按 F　·　Q / E 或拖动转向':'背对想照的景物　·　T 转身　·　M 召镜';
+    if(signed(atPlayer())<0)return '这是镜背，绕到正面或按 M 重新召唤';
+    return '走进镜面　·　方向键推镜　·　X 收镜';
+  }
+  function progressText(){
+    if(open)return '门锁已开启';
+    if(state.ready)return '去门前按住 F 两秒，转动门轮';
+    const s=state;
+    if(stage===0&&!occupied(0)&&!occupied(1)&&!inside)return '让两座圆台同时托住雕塑';
+
+    if(stage===0&&inside)return '从镜中取出的物件可以带走';
+    if(stage===0)return [occupied(0)?'左台已亮':'左台空置',occupied(1)?'右台已亮':'右台空置'].join('　·　');
+    if(stage===1)return '左侧金环　·　钟旁 R 拨针，镜前 R 转镜，U 复原';
+    if(stage===2){
+      if(s.failed&&s.mode==='rack')return '蛇吃得太快了。试试把苹果挂高，让它够不着。';
+      if(!mirror||!['tied','feed'].includes(s.mode))return '绳长 11 米　·　开门需要 6 秒';
+      const d=2*signed(hook);
+      if(connection(mirror))return '绳长 11 米　·　'+connection(mirror);
+      return '两钩相距 '+d.toFixed(2)+' / 11 米'+(s.mode==='tied'?(s.height>1.42?'　·　蛇够不到了':'　·　苹果太低'):'');
+    }
+    if(stage===3)return s.finish?'':s.visible?(s.gap<.108?'保持视角……':'两只手都在镜中'):mirror?'让两只手都映在镜中':s.tried?'石座纹丝不动。':'“我只想再握一次她的手。”';
+    return s.dead?'守门怪兽已石化':s.aimed?'目光已对准守门怪兽':s.beam?.bounce?'目光已经折返':'她的目光沿金线而来';
+  }
+  function refresh(){
+    setText('goal',goals[stage]);setText('status',progressText());setText('hint',tipText());
+    get('hud').classList.toggle('scene',!!inScene());
+    const m=state.mode;
+    setText('inventory',carry?(carry.copy?'倒影':'原件')+' · '+carry.kind:m==='bag'?'苹果与绳':m==='feed'?'绳头':'');
+    get('message').hidden=msgTime<=0;setText('message',msg);
+    get('barbox').hidden=!barLabel;setText('bartext',barLabel);get('fill').style.width=100*barValue+'%';
+    tutorial();get('hear').hidden=stage!==3||inside||!!state.finish;
+    get('summon').disabled=inside||open||!!state.finish||!!state.dead;get('back').disabled=!inside;get('specific').disabled=open;
+    setText('summon',mirror?'重新召唤 · M':'召唤 · M');
+    setText('specific',['挥手 · V','上弦 · U',m==='tied'?'解绳 · G':m==='feed'?'松手 · G':'抛出 · G',aim?'退出观察 · R':'观察 · R',aim?'退出观察 · R':'观察 · R'][stage]);
+  }
+  const menu=get('menu'),help=get('help');
+  function release(){keys.clear();heldClick=false;drag=null}
+  function pause(){release();if(document.pointerLockElement)document.exitPointerLock()}
+  function pick(){hideChat();pause();menu.showModal()}
+  function manual(){
+    hideChat();pause();
+    const pass=training&&state.practice.exited&&!inside&&!onDesk;
+    if(pass){training=false;tutorial();notify('练习完成。靠近雕塑按 F 拿起，按 I 随时聊天。',4500)}
+    setText('special',specials[stage]||'从目录中选择想试玩的关卡。');get('clue').hidden=true;get('reveal').hidden=onDesk;
+    if(pass)setText('special','你已经穿过镜子，回到了现实。卡住时按 H，点下面的「给我一点提示」。');
+    setText('reveal',clue?'再看一条提示':'给我一点提示');help.showModal();
+  }
+  const mirrorIcon=`<svg viewBox="0 0 92 106" aria-hidden="true"><path d="M40 73v21q6 13 12 0V73" fill="#e5a755"/><ellipse cx="46" cy="43" rx="36" ry="40" fill="#193840" stroke="#e9bc71" stroke-width="5"/><ellipse cx="46" cy="43" rx="29" ry="33" fill="#97dacf"/><path d="M25 37Q32 16 50 18" stroke="#e6fff9" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M33 40v8m26-8v8m-19 5q6 7 12 0" stroke="#193840" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M79 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#ffde91"/></svg>`;
+  const heroIcon=`<svg class="endhero" viewBox="0 0 200 256" aria-label="戴着金色月桂冠的信徒"><ellipse cx="100" cy="241" rx="73" ry="9" fill="#060b0f"/><g stroke="#372931" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#efae7e" d="M69 201h22v31H69zm42 0h22v31h-22z"/><path fill="#965238" d="M91 225v13H57q-3-12 20-12zm20 0v13h34q3-12-20-12z"/><path fill="#ffca96" d="M61 134q-22-11-33-35C22 77 5 91 11 105q14 41 51 52m75-21q23 9 30 39c3 14-14 16-18 1l-20-25"/><path fill="#fff1cf" d="M76 118l-27 14 14 28-13 50q48 13 101 0l-16-52 12-21-24-19Z"/><path fill="#24867c" d="M118 121l-53 40 10 13 65-42Z"/><path fill="#9d5735" d="M62 163h77v12H62z"/><path d="M59 202q41 8 82 0" stroke="#237569" stroke-width="7"/><circle cx="103" cy="169" r="9" fill="#f1bb5e"/><circle cx="102" cy="72" r="66" fill="#4e3231"/><path d="M49 65C21 52 26 96 47 94c11 44 100 49 109-2 27 2 23-36 3-28L105 30Z" fill="#ffd09b"/><path d="M44 69C10 49 39 23 54 24 49 6 82 0 95 14c15-21 40-5 42 4 29-5 41 20 25 48-28-1-56-30-56-30S80 57 44 69Z" fill="#4e3231"/><path d="M78 72v11m49-11v11m-34 13q9 9 18 0" fill="none" stroke-width="6"/><path d="M33 33Q60 49 95 39m16 0q37 5 59-16" stroke="#f5b941" fill="none"/></g><g fill="#f6ca69">${Array.from({length:6},(_,j)=>[-1,1].map(k=>`<ellipse cx="${103+k*(16+j*10)}" cy="${37-j*j*.52}" rx="10" ry="4.5" transform="rotate(${k*(j%2?20:-48)} ${103+k*(16+j*10)} ${37-j*j*.52})"/>`).join('')).join('')}</g></svg>`;
+  const chapters=[
+    [`<p>睁开眼，这里是一个陌生的地方。</p><p>非常俗套地，你进入了这本小说，扮演它的主角。</p>`,
+     `<p>神话世界往往有一道门，<br>不管里面藏着珍宝、悲剧或是堆积如山的牛粪。</p><p>你是一个俄尔普斯派的信徒。<br>从出生开始，你就期待着得到救赎，于是你来到了冥界。</p><p>但是等等，你的 AI 助手似乎没有消失。<br>也许你可以和它聊聊，请求帮助……<br>不过，在这个人类的故事里，AI 能发挥多少作用呢？</p>`],
+    [`<p>时间陷入了混乱，正如那个久远的提醒。</p>
+      <p><em lang="grc">Εὑρήσεις δ' Ἀΐδαο δόμων ἐπ' ἀριστερὰ κρήνην,</em>你将在哈迪斯殿堂的左边发现一道泉水，</p>
+      <p><em lang="grc">πὰρ δ' αὐτῇ λευκὴν ἑστηκυῖαν κυπάρισσον·</em>泉边矗立着一棵白色的柏树；</p>
+      <p><em lang="grc">ταύτης τῆς κρήνης μηδὲ σχεδὸν ἐμπελάσειας.</em>这道泉水，你连靠近都不要靠近。</p>`,
+     `<p><em lang="grc">εὑρήσεις δ' ἑτέραν, τῆς Μνημοσύνης ἀπὸ λίμνης</em>你还会发现另一道（泉），源自记忆之湖</p>
+      <p><em lang="grc">ψυχρὸν ὕδωρ προρέον.</em>涌流出的清冷之水。</p><p>然而伟大的柯罗诺斯并不会回应你的诉求，<br>你应该如何改变时间？</p>`],
+    [`<p>欧律狄特曾经遇到的毒蛇，和赫拉所派出的拉冬是同一只吗？</p><p>它也许热爱的是鲜血，也许痴迷的是苹果。</p><p>不过，来自异世界的你，最好不要低估它牙齿的锋利程度。</p>`],
+    [`<p>主角，主角，虔诚的你，见到了你们所崇敬的先人俄尔普斯——<br>少数活着下过冥界又成功返回的凡人。</p><p>现在轮到你挑战他的记录了。<br>但是在离开之前，也许你还能做点什么？</p><p>了却他的遗憾，他会指引你的方向。</p>`],
+    [`<p>这里是冥界的尽头，凡人难以到达之地，<br>讲述着人类如何从泰坦的灰烬中诞生，如何保留自己的神圣灵魂。</p><p style="color:#f6d9a4">“勇敢的赫拉克勒斯，不要恐惧美杜莎，<br>那只是一个不会移动的幻影。”</p><p class="credit">——赫尔墨斯对赫拉克勒斯的提醒</p>`]
+  ];
+  const verse=get('verse');
+  function listen(){
+    if(onDesk||stage!==3||inScene()||verse.open)return;
+    hideChat();pause();verse.showModal();verse.scrollTop=0;chord([246,369,493],.26);
+  }
+  get('hear').onclick=listen;get('verseDone').onclick=()=>verse.close();
+  let epoch=0;
+  function page(markup,night=true){
+    const screen=get('screen');get('desk').classList.toggle('night',night);
+    screen.style.animation='';screen.className=night?'':'inbox';screen.innerHTML=markup;
+    get('desk').scrollTop=screen.scrollTop=0;
+  }
+  let introTimer=0;
+  function stopIntro(){
+    clearTimeout(introTimer);introTimer=0;
+    get('screen').onclick=null;
+  }
+  function intro(n,i=0){
+    stopIntro();
+    const last=i===chapters[n].length-1;
+    const label=['第一章','第二章','第三章','第四章','第五章'][n];
+    setText('title',names[n]);
+    // Keep the entire line in the layout so centered text never slides while typing.
+    const rows=[];
+    const passage=chapters[n][i].replace(/(^|>)([^<>]+)(?=<|$)/g,(whole,prefix,line)=>{
+      if(!line.trim())return whole;
+      const id=rows.length;
+      rows.push(Array.from(line));
+      return prefix+'<span id="row'+id+'"><span id="ink'+id+'"></span><span id="rest'+id+'" class="untyped">'+line+'</span></span>';
+    });
+    page(`<div class="chapter"><div class="index">${label}　 /　 ${i+1} · ${chapters[n].length}</div><h2>${names[n]}</h2><div class="rule"></div><div id="reading">${passage}</div><div class="pageactions">${i?'<button id="prev" class="quiet">上一页</button>':''}<button id="begin" class="lineAdvance">显示本行　↵</button></div></div>`);
+    const next=get('begin'),pane=get('desk'),less=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let line=0,letter=0,complete=false;
+    function follow(node){
+      const area=pane.getBoundingClientRect(),rect=node.getBoundingClientRect();
+      if(rect.bottom>area.bottom-24)pane.scrollTop+=rect.bottom-area.bottom+40;
+    }
+    function draw(){
+      const chars=rows[line],ink=get('ink'+line);
+      ink.textContent=chars.slice(0,letter).join('');
+      get('rest'+line).textContent=chars.slice(letter).join('');
+      ink.classList.toggle('caretOn',letter>0&&letter<chars.length);
+    }
+    function finishLine(){
+      clearTimeout(introTimer);
+      letter=rows[line].length;draw();follow(get('row'+line));
+      line++;letter=0;
+      if(line<rows.length){introTimer=setTimeout(type,290);return}
+      complete=true;next.className='primary';
+      next.textContent=(last?'进入关卡':'继续')+'　↵';
+      get('screen').onclick=null;follow(next);
+    }
+    function type(){
+      if(menu.open||document.hidden){introTimer=setTimeout(type,150);return}
+      const chars=rows[line];
+      if(letter===0)follow(get('row'+line));
+      if(less||letter+1>=chars.length){finishLine();return}
+      const c=chars[letter++];draw();
+      const delay=/[，。？！；……：、]/.test(c)?140:/[\u4e00-\u9fff]/.test(c)?49:24;
+      introTimer=setTimeout(type,delay);
+    }
+    next.onclick=()=>{
+      if(!complete)return finishLine();
+      if(last)load(n,true);else intro(n,i+1);
+    };
+    get('screen').onclick=e=>{
+      if(!complete&&!e.target.closest('button'))finishLine();
+    };
+    if(i)get('prev').onclick=()=>intro(n,i-1);
+    introTimer=setTimeout(type,340);
+  }
+  function blackout(final){
+    setText('title','尾声');page(`<div class="chapter"><p>再次睁眼时，你已回到电脑桌前。</p><div class="pageactions"><button class="primary" id="begin">查看消息　↵</button></div></div>`);
+    get('begin').onclick=()=>desk(true);
+  }
+  function desk(final){
+    const id=++epoch;
+    setText('title',final?'尾声 · 交稿':'序 · 改稿');
+    page(`<div class="cap spaced"><div class="row"><span class="seal">编</span><div><strong>编辑部</strong><div class="sub">领导、我、镜面 AI 助手</div></div></div><button id="fast">显示全部</button></div>
+    <div id="mailbody" aria-live="polite"></div>
+    ${final?'':'<form id="writer" class="sendline"><input maxlength="600" id="mailinput" autocomplete="off" aria-label="回复领导" placeholder="回复领导……"><button class="outline">发送</button></form>'}
+    <aside id="writerTip" role="status" hidden>点击下方「打开手稿」，进入第一章。<button id="dismissTip" aria-label="关闭提醒">×</button></aside><div class="mailend" id="mailend" hidden></div>`,false);
+    const box=get('mailbody'),end=get('mailend');
+    function add(who,value,file=false){
+      const m=document.createElement('div');m.className='mail'+(who==='我'?' me':'');
+      m.innerHTML='<div class="bubble"><span class="who"></span><div class="words'+(file?' file':'')+'"></div></div><span class="read"></span>';
+      m.querySelector('.who').textContent=who;
+      const w=m.querySelector('.words');
+      if(file){w.innerHTML='<i>W</i><strong></strong>';w.lastChild.textContent=value}else w.textContent=value;
+      m.querySelector('.read').textContent=who==='我'?'未读':'已读';box.append(m);box.scrollTop=box.scrollHeight;
+    }
+    const list=final?[
+      ['镜面 AI 助手','我们顺利完成了任务！正在帮你上传修改后的文件。'],
+      ['镜面 AI 助手','希腊神话衍生小说-修改版.docx',true],['领导','看来 AI 助手很不错啊，效率很高。']
+    ]:[['领导','你手里的活干完了吗？'],['领导','今天下午把这个改了，要改成 HE，之前那个版本评估可能不受读者欢迎。'],['领导','希腊神话衍生小说.docx',true],['领导','让这个 AI 帮你一下，注意效率。@镜面 AI 助手']];
+    let sent=0;
+    if(!final){
+      get('dismissTip').onclick=()=>get('writerTip').hidden=true;
+      get('writer').onsubmit=e=>{
+        e.preventDefault();
+        const t=get('mailinput'),value=t.value.trim();
+        if(value){
+          add('我',value);t.value='';
+          if(++sent===4){
+            advance(true);
+            get('writerTip').hidden=false;
+            get('begin').classList.add('invited');
+          }
+        }
+        t.focus();
+      };
+    }
+    let pos=0,done=false;
+    function advance(all=false){
+      if(epoch!==id||done)return;
+      do{add(...list[pos++])}while(all&&pos<list.length);
+      tone(650,.09);get('screen').style.animation='none';void get('screen').offsetWidth;get('screen').style.animation='jiggle .22s';
+      if(pos<list.length){setTimeout(()=>advance(),870);return}
+      done=true;get('fast').hidden=true;end.hidden=false;
+      if(final){
+        for(const text of ['事实上它没帮上什么忙。','嗯嗯，您说得对。']){
+          const b=document.createElement('button');b.className='outline';b.textContent=text;
+          b.onclick=()=>{end.hidden=true;add('我',text);tone(410,.2);setTimeout(()=>{if(epoch===id)black()},850)};end.append(b)
+        }
+      }else{
+        end.innerHTML='<div class="helper">'+mirrorIcon+'<span>您好，我是您的 AI 助手，<br>正在帮您打开文件……</span></div><button class="primary" id="begin">打开手稿　↵</button>';
+        get('begin').onclick=()=>{tone(620,.15);load(0)};
+      }
+      box.scrollTop=box.scrollHeight;
+    }
+    get('fast').onclick=()=>advance(true);advance();
+  }
+  function black(){
+    ++epoch;chord([330,494,660],.25);setText('title','完');
+    const end=get('mailend');end.hidden=false;
+    const quotes=[
+      ["φθέγξομαι οἷς θέμις ἐστί· θύρας δ' ἐπίθεσθε, βέβηλοι.","我将向有资格聆听的人言说；门外汉们，把门关上！"],
+      ["νῦν ἔθανες καὶ νῦν ἐγένου, τρισόλβιε, ἄματι τῷδε.","此刻你死去了，此刻你诞生了，三倍蒙福的人啊，就在这一天！"],
+      ["κύκλου δ' ἐξέπταν βαρυπενθέος ἀργαλέοιο.","我已飞离那沉重悲苦的轮回。"]
+    ];
+    end.innerHTML='<span>手稿已交付</span><button class="outline" id="begin">回到开头</button><div class="guest"><div class="aside" id="saying" aria-live="polite"><em lang="grc" id="greek"></em><span id="meaning"></span></div><button id="littleHero" aria-label="点击信徒，换下一句">'+heroIcon+'<small id="quoteIndex"></small></button></div>';
+    let idx=0;
+    const say=()=>{
+      setText('greek',quotes[idx][0]);setText('meaning',quotes[idx][1]);setText('quoteIndex','点我换一句　'+(idx+1)+' / 3');
+      const bubble=get('saying');bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='speech .27s ease-out both';
+    };
+    get('littleHero').onclick=()=>{idx=(idx+1)%quotes.length;say();tone(524+idx*55,.10)};
+    say();
+    get('begin').onclick=()=>load(-1);
+  }
+  function load(n,skipIntro=false){
+    stopIntro();++epoch;clearTalk();pause();training=n===0;
+    if(menu.open)menu.close();if(help.open)help.close();if(verse.open)verse.close();
+    stage=n;onDesk=n<0||n>4||!skipIntro;
+    get('desk').hidden=!onDesk;get('hud').hidden=onDesk;
+    document.body.classList.toggle('office',onDesk);canvas.style.filter='';
+    if(onDesk){
+      get('steps').innerHTML='';
+      if(n<0)return desk(false);
+      if(n>4)return blackout(true);
+      return intro(n);
+    }
+    get('screen').innerHTML='';
+    state={practice:{},mode:'rack',progress:0,snake:{x:.41,z:-3.12},cycle:0,stun:0,stare:0,after:0,step:0,hold:0};
+    msgTime=clue=time=slideUp=walk=wave=stride=0;
+    open=inside=aim=false;carry=null;x=n===0?-.94:0;z=[1.32,1.20,.55,.86,.42][n];yaw=0;pitch=-.105;
+    closeMirror();resetItems();loadHall(n);
+    solids=[[0,-4.18,1.44,.68]];
+    if(n<=1)solids.push([-2,-2,.86,.86],[2,-2,.86,.86]);
+
+    if(n===3)solids.push([-1.26,-.5,.65,.65],[1.26,-2,.65,.65]);
+    if(n===4)solids.push([-4.38,-.76,.92,.95],[.84,-3.05,.79,1.02]);
+    setText('title',names[n]);get('steps').innerHTML=names.map((v,i)=>'<i class="'+(i===n?'now':i<n?'on':'')+'"></i>').join('');
+    lightUp();tick(0);chord([294,440],.09);
+    if(n===0)talk();
+
+    if(n===3)notify('俄尔普斯　“只差一步。”',5000);
+  }
+  function tick(dt){
+    if(help.open||menu.open||verse.open||onDesk||!panel.hidden)return;
+    time+=dt;msgTime=Math.max(0,msgTime-dt);barLabel='';
+    if(!state.stun&&!inScene())move(dt);
+    updateView();
+    if(stage<=1)checkSlots();
+    if(stage===2)snakeTick(dt);
+    if(stage===3)handsTick(dt);
+    if(stage===4)bossTick(dt);
+    if(onDesk)return;
+    renderDoor(dt);refresh();
+  }
+  function waveHand(){if(!carry)wave=2.25}
+  function hot(k){
+    if(onDesk){if(k==='enter'||k==='f'||k===' '){const next=get('begin')||get('fast');if(next&&!next.hidden)next.click()}return}
+    if(k==='h'||k==='escape')return manual();
+    if(k==='p')return load(stage);
+    if(!panel.hidden){hideChat();if(k==='i')return}
+    if(k==='g'&&stage===3)return listen();
+    if(state.stun||inScene())return;
+    if(k==='i')return talk();
+    if(k==='q'||k==='e'){yaw+=(k==='e'?1:-1)*(keys.has('shift')?.01:.032);return}
+    if(k==='f')return interact();
+    if(k==='v')return waveHand();
+    if(k==='b')return returnToFrame();
+    if(k==='t')return turn();
+    if(open||state.finish||state.dead)return;
+    if(training&&mirror&&!inside&&drills.some(([key])=>k===key)){
+      const dir=facing(),a=.084*((k==='arrowup')-(k==='arrowdown')),b=.084*((k==='arrowright')-(k==='arrowleft'));
+      adjust(0,.045*((k==='c')-(k==='z')),dir.x*a-dir.z*b,dir.z*a+dir.x*b);return;
+    }
+    if(k==='m')summon();
+    if(k==='x')dismiss();
+    if(k==='g'&&stage===2)toss();
+    if(k==='j'&&stage===2)straighten();
+    if(k==='u'&&stage===1)rewind();
+    if(k==='r'&&stage>=3)toggleAim();
+  }
+  const actions={chap:pick,manual,ask:()=>hot('i'),summon:()=>hot('m'),reset:()=>load(stage),specific:()=>hot(['v','u','g','r','r'][stage]),back:()=>hot('b'),turn:()=>hot('t'),close:hideChat,exit:()=>help.close(),continue:()=>help.close(),resume:()=>menu.close(),reveal:()=>{
+    setText('clue',tips[stage][clue]);get('clue').hidden=false;clue=(clue+1)%3;
+    setText('reveal',clue?'再看一条提示':'从头看提示');
+  },sound:()=>{sound=!sound;setText('sound','声音 '+(sound?'开':'关'));wake();tone(494)}};
+  for(const [k,fn] of Object.entries(actions))get(k).onclick=()=>{get(k).blur();fn()};
+  get('action').onpointerdown=e=>{get('action').setPointerCapture(e.pointerId);heldClick=true;hot('f')};
+  get('action').onlostpointercapture=()=>heldClick=false;
+  ['序 · 下载',...names,'尾声 · 屏幕'].forEach((s,i)=>{
+    const b=document.createElement('button');b.innerHTML='<span>'+s+'</span><small>'+(['过场','取出倒影','读取镜像','连接两界','对齐掌心','反射目光','过场'][i])+'　↗</small>';
+    b.onclick=()=>load(i-1);get('chapters').appendChild(b);
+  });
+  function keyName(e){return e.code?.startsWith('Key')?e.code.slice(3).toLowerCase():e.key.toLowerCase()}
+  addEventListener('keydown',e=>{
+    if(apiBox.open||e.isComposing||e.keyCode===229||verse.open||menu.open||help.open)return;
+    if(!panel.hidden&&e.key==='Escape'){e.preventDefault();hideChat();return}
+    if(e.target?.matches?.('input,textarea,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(!panel.hidden&&e.key.toLowerCase()!=='i')return;
+    if(e.key===' '&&document.activeElement?.tagName==='BUTTON')return;
+    if(onDesk&&e.key===' ')e.preventDefault();
+    if(e.key==='Enter'&&document.activeElement?.tagName==='BUTTON')return;
+    const k=keyName(e);if(k.startsWith('arrow')||k==='escape'||k==='enter')e.preventDefault();
+    keys.add(k);
+    if(!e.repeat){if(e.isTrusted)wake();hot(k)}
+  });
+  addEventListener('keyup',e=>keys.delete(keyName(e)));
+  addEventListener('pointerdown',wake,{capture:true});
+  addEventListener('blur',release);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!onDesk&&!menu.open&&!help.open&&!verse.open&&panel.hidden)manual()});
+  let drag=null;
+  let origin=null;
+  canvas.addEventListener('pointerdown',e=>{
+    if(!panel.hidden){hideChat();return}
+    if(inScene())return;
+    canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};origin={...drag}
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(drag&&origin&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)<5)clickOrpheus(e);
+    origin=null;
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag||state.stun||inScene())return;
+    yaw+=(e.clientX-drag.x)*.0058;pitch=clamp(pitch-(e.clientY-drag.y)*.004,-.7,.36);
+    drag={x:e.clientX,y:e.clientY};
+  });
+  canvas.addEventListener('lostpointercapture',()=>drag=null);
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();
+    if(panel.hidden&&mirror&&!inside&&!state.stun&&!open&&!state.dead&&!inScene())adjust(clamp(-e.deltaY*.0016,-.19,.19),0);
+  },{passive:false});
+  load(-1);
+  app.on('update',dt=>tick(Math.min(.1,dt)));
+
+  app.start();
+}
+try { run(); }
+catch(error) {
+  console.error(error);
+  get('desk').hidden=false;get('screen').textContent='3D 画面启动失败。请下载文件，用已启用硬件加速的 Chrome 或 Edge 打开。';
+  hint.hidden=false;
+  hint.textContent='3D 画面启动失败，请用支持 WebGL 2 的桌面浏览器打开。';
+}
+</script></body></html>
