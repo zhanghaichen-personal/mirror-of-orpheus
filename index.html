@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<link rel="preconnect" href="https://1571151181-g3exrqpetb.ap-guangzhou.tencentscf.com" crossorigin>
+<link rel="preconnect" href="https://mirror-of-orpheus.zhanghaichen888.workers.dev" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>镜中世界 · 希腊神话衍生小说</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f6ebd7;background:#101e25;font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;user-select:none}
@@ -1880,7 +1880,7 @@ function run() {
       if(config)result=await directChat(config,text,past,ctrl.signal);
       else if(cooldown)prefix='〔预设回复〕 ';
       else{
-        const res=await fetch('https://1571151181-g3exrqpetb.ap-guangzhou.tencentscf.com/play-chat',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+        const res=await fetch('https://mirror-of-orpheus.zhanghaichen888.workers.dev/play-chat',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
           body:JSON.stringify({text,level:stage,history:past,activity:{open,ready:!!state.ready,inside,tried:!!state.tried,failed:!!state.failed,stone:!!state.dead,held:!!carry,turned:stage===1&&seconds!==32400,hand:!!state.finish}})});
         const data=await res.json().catch(()=>({}));
         if(res.status===429&&['minute','site_day','ip_day'].includes(data.scope)){
