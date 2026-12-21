@@ -26,7 +26,7 @@
 
 ## AI 对话
 
-游戏页面使用 PlayCanvas。公共对话由独立服务端调用 DeepSeek Flash，两处试玩地址共用额度。每个 IP 每分钟最多 50 次，每天 200 次，全站每天最多 500 次。额度用尽或服务不可用时可以使用预设回复继续游戏。
+GitHub 试玩页通过 Cloudflare Worker 调用 DeepSeek Flash。每个 IP 每分钟最多 50 次、每天最多 200 次，主站每天最多 500 次。备用站仍使用原来的对话服务，两边独立计数。额度用尽或服务不可用时可以使用预设回复继续游戏。
 
 聊天会发送消息、最近五轮对话和关卡进度，请勿输入隐私信息。也可以在聊天窗的「API 设置」选择支持浏览器跨域访问的 OpenAI 兼容接口。个人密钥仅在当前页面使用，请只填写可信服务商的地址，费用由个人账户承担。
 
@@ -38,4 +38,10 @@
 
 `index.html` 和 PlayCanvas 2.14.0 引擎 `playcanvas-2.14.0.1.js` 由同一站点提供，保留了 MIT 许可。离线游玩请下载整个仓库并解压，保持两个文件在同一目录，再用新版 Chrome 或 Edge 打开网页。启动和通关不依赖聊天服务。
 
-公共 DeepSeek 密钥和调用限额由独立的对话服务管理。GitHub Pages 只托管静态文件。公共对话接口位于 `mirror-of-orpheus.branchingparsnip1.chatgpt.site/play-chat`，网络不可达时自动使用标有「离线预设」的回复。个人 API 模式从浏览器直接连接你选择的服务商。
+公共 DeepSeek 密钥和调用限额由独立的对话服务管理。GitHub Pages 只托管静态文件。公共对话接口位于 `mirror-of-orpheus.zhanghaichen888.workers.dev/play-chat`，网络不可达时自动使用标有「离线预设」的回复。个人 API 模式从浏览器直接连接你选择的服务商。
+
+## Cloudflare 后端
+
+[worker.js](./worker.js) 负责请求 DeepSeek 和校验额度。[wrangler.jsonc](./wrangler.jsonc) 绑定 D1 数据库 `DB`，首次访问时自动建表。计数表仅记录请求时间和按日生成的 IP 摘要。按 UTC 日期统计每日额度，每分钟限制采用滚动的 60 秒窗口。
+
+在 Cloudflare Worker 的「设置 → 运行时变量和密钥」中将 `DEEPSEEK_API_KEY` 保存为生产环境的加密密钥。不要将密钥提交到仓库。可通过 [服务状态](https://mirror-of-orpheus.zhanghaichen888.workers.dev/health) 检查数据库、设定文件来源和密钥是否已配置。状态页不会验证密钥的有效性，也不会消耗模型额度。
