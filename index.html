@@ -1870,7 +1870,7 @@ function run() {
     thread.push({role:'user',content:text});bubble(text,true);input.value='';
     const line=bubble('正在回复……');get('starter').hidden=true;
     get('send').disabled=true;setText('send','等待中');
-    state.asked=true;tutorial();const timer=setTimeout(()=>ctrl.abort(),personal?27000:8500);
+    state.asked=true;tutorial();const timer=setTimeout(()=>ctrl.abort(),personal?27000:15500);
     let result,prefix='',notice=null;
     const config=personal;
     get('apiSettings').disabled=true;
@@ -1879,7 +1879,7 @@ function run() {
       if(config)result=await directChat(config,text,past,ctrl.signal);
       else if(cooldown)prefix='〔预设回复〕 ';
       else{
-        const res=await fetch('https://mirror-of-orpheus.branchingparsnip1.chatgpt.site/play-chat',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+        const res=await fetch('https://mirror-of-orpheus.zhanghaichen888.workers.dev/play-chat',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
           body:JSON.stringify({text,level:stage,history:past,activity:{open,ready:!!state.ready,inside,tried:!!state.tried,failed:!!state.failed,stone:!!state.dead,held:!!carry,turned:stage===1&&seconds!==32400,hand:!!state.finish}})});
         const data=await res.json();
         if(res.status===429&&['minute','site_day','ip_day'].includes(data.scope)){
