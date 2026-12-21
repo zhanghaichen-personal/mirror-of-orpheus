@@ -26,7 +26,7 @@
 
 ## AI 对话
 
-GitHub 试玩页通过腾讯云广州云函数 调用 DeepSeek Flash。每个 IP 每分钟最多 50 次、每天最多 200 次，主站每天最多 500 次。备用站仍使用原来的对话服务，两边独立计数。额度用尽或服务不可用时可以使用预设回复继续游戏。
+GitHub 试玩页通过 Cloudflare Worker 调用 DeepSeek Flash。每个 IP 每分钟最多 50 次、每天最多 200 次，主站每天最多 500 次。备用站仍使用原来的对话服务，两边独立计数。额度用尽或服务不可用时可以使用预设回复继续游戏。
 
 聊天会发送消息、最近五轮对话和关卡进度，请勿输入隐私信息。也可以在聊天窗的「API 设置」选择支持浏览器跨域访问的 OpenAI 兼容接口。个人密钥仅在当前页面使用，请只填写可信服务商的地址，费用由个人账户承担。
 
@@ -38,12 +38,10 @@ GitHub 试玩页通过腾讯云广州云函数 调用 DeepSeek Flash。每个 IP
 
 `index.html` 和 PlayCanvas 2.14.0 引擎 `playcanvas-2.14.0.1.js` 由同一站点提供，保留了 MIT 许可。离线游玩请下载整个仓库并解压，保持两个文件在同一目录，再用新版 Chrome 或 Edge 打开网页。启动和通关不依赖聊天服务。
 
-公共 DeepSeek 密钥和调用限额由独立的对话服务管理。GitHub Pages 只托管静态文件。公共对话接口位于 `1571151181-g3exrqpetb.ap-guangzhou.tencentscf.com/play-chat`，网络不可达时自动使用标有「离线预设」和故障原因的回复。个人 API 模式从浏览器直接连接你选择的服务商。
+公共 DeepSeek 密钥和调用限额由独立的对话服务管理。GitHub Pages 只托管静态文件。公共对话接口位于 `mirror-of-orpheus.zhanghaichen888.workers.dev/play-chat`，网络不可达时自动使用标有「离线预设」的回复。个人 API 模式从浏览器直接连接你选择的服务商。
 
-## 腾讯云对话服务
+## Cloudflare 后端
 
-试玩页使用腾讯云 SCF 事件函数的默认测试地址。腾讯云建议正式上线时绑定自定义域名。[服务状态](https://1571151181-g3exrqpetb.ap-guangzhou.tencentscf.com/health) 可检查存储读取与密钥配置，不能验证密钥有效性。密钥仅在服务端配置，请勿提交到 GitHub。
+[worker.js](./worker.js) 负责请求 DeepSeek 和校验额度。[wrangler.jsonc](./wrangler.jsonc) 绑定 D1 数据库 `DB`，首次访问时自动建表。计数表仅记录请求时间和按日生成的 IP 摘要。按 UTC 日期统计每日额度，每分钟限制采用滚动的 60 秒窗口。
 
-云函数在调用模型前预留一次额度。每日按 UTC 日期统计，每分钟限制采用滚动的 60 秒窗口。私有 COS 桶内只记录时间和按日生成的 IP 摘要，记录文件设置了 3 天过期规则。模型调用上限不涵盖云函数、存储和流量的费用。
-
-仓库中的 [worker.js](./worker.js) 和 [wrangler.jsonc](./wrangler.jsonc) 为旧版 Cloudflare 部署保留。修改它们不会更新腾讯云函数，试玩页也不会自动向旧接口重发消息。
+在 Cloudflare Worker 的「设置 → 运行时变量和密钥」中将 `DEEPSEEK_API_KEY` 保存为生产环境的加密密钥。不要将密钥提交到仓库。可通过 [服务状态](https://mirror-of-orpheus.zhanghaichen888.workers.dev/health) 检查数据库、设定文件来源和密钥是否已配置。状态页不会验证密钥的有效性，也不会消耗模型额度。
