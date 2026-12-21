@@ -120,9 +120,12 @@ body.office #screen{background-image:linear-gradient(130deg,#ffffff05,transparen
 #instruction{font-size:clamp(18px,1.7vw,24px);font-weight:bold;color:var(--gold);margin:4px 0}
 #hud #lesson small{font-size:14px;max-width:440px;color:#e7ede8;margin:0 auto}
 #manual.active{outline:2px solid var(--gold)}
+#controlTag{padding:5px 10px;border:1px solid #75c9c657;border-radius:6px;color:var(--mint)}
+#controlTag.active,#switchMode.active{background:#ffdb91;color:#18313a;box-shadow:0 0 12px #ffb53442}
+#hint:empty{display:none}
 </style></head><body class="office"><main>
 <header><div class="row"><svg class="mark" viewBox="0 0 30 36" fill="none" stroke="#edcb92" stroke-width="1.4"><path d="M4 31V14a11 11 0 0122 0v17H4Zm4 0V14a7 7 0 0114 0v17M1 34h28M11 21h8m-4-4v8"/></svg><h1>镜中世界</h1><span id="title">手稿</span><span id="steps"></span></div>
-<nav><button id="chap">选关</button><button id="reset" title="重试本关 · P">重试</button><button id="sound">声音 开</button><button id="manual" title="操作与提示 · H">操作与提示</button><button id="ask" class="outline">镜子 AI · I</button><button id="summon" class="primary">召唤 · M</button></nav></header>
+<nav><button id="chap">选关</button><button id="reset" title="重试本关 · P">重试</button><button id="sound">声音 开</button><button id="manual" title="操作与提示 · H">操作与提示</button><button id="ask" class="outline">镜子 AI · I</button><button id="summon" class="primary">召唤 · V</button></nav></header>
 <div class="play"><canvas aria-label="镜中世界第三人称游戏"></canvas><div class="vignette"></div>
 <div id="hud" hidden><div class="plate"><div><span id="world">现实</span><span id="inventory"></span></div><div id="goal"></div><div id="status"></div>
 <button id="hear" hidden>听俄尔普斯讲述　·　G</button>
@@ -140,9 +143,9 @@ body.office #screen{background-image:linear-gradient(130deg,#ffffff05,transparen
 <div class="spaced"><button id="leave">回到游戏</button><small>Esc 关闭</small></div></section>
 <div id="foot"><div id="barbox" hidden><span id="bartext"></span><div><i id="fill"></i></div></div><div id="message" hidden></div><output id="hint" aria-live="polite"></output></div></div><div id="veil"></div>
 <div id="desk"><section id="screen">正在打开手稿…</section></div></div>
-<footer><div class="row"><span><kbd>WASD</kbd>移动</span><span><kbd>Q / E</kbd>或拖动转向</span><span><kbd>T</kbd>转身</span><span><kbd>F</kbd>交互</span><span><kbd>X</kbd>收镜</span><span><kbd>Z / C</kbd>旋转镜面</span><span><kbd>↑↓←→</kbd>推镜</span></div><div class="row"><button id="turn">转身</button><button id="specific">挥手 · V</button><button id="back">回到镜前 · B</button><button id="action" class="outline">交互 · F</button></div></footer>
+<footer><div class="row"><strong id="controlTag" aria-live="polite">人物</strong><span><kbd>WASD</kbd><span id="moveKey">移动</span></span><span><kbd>Q / E</kbd><span id="rotateKey">转视角</span></span></div><div class="row"><button id="turn">T　回头</button><button id="switchMode" class="outline">Tab　切换镜子</button><button id="action" class="primary" hidden>F　交互</button></div></footer>
 </main><dialog id="menu"><div class="spaced"><h2>手稿目录</h2><button id="resume">返回游戏 ×</button></div><p class="note">可以单独试玩任意一关。切换后会从该关起点开始。</p><div id="chapters"></div></dialog>
-<dialog id="help"><div class="spaced"><h2>操作与提示</h2><button id="exit">返回游戏 ×</button></div><p>WASD 移动，按 Q / E 左右转动视角，也可用鼠标拖动转向，T 转身。靠近物品按 F 拿放。按住 Shift 慢走。</p><p>背对要照的东西，按 M 在前方召镜，再按 M 可换位置。方向键按当前视角平移镜子，Z / C 转镜，Shift 微调。滚轮或 [ 和 ] 可沿镜面垂直方向拉近、推远。镜面宽 3.68 米。正面走入镜中，T 转身走回，或按 B 回到镜前再向前。回到现实后按 X 收镜。</p><p id="special"></p><p class="note">I 打开对话，回车发送，Esc 返回游戏。等回复时可以先关闭聊天继续玩。H 查看说明，P 重试本关，Esc 暂停。右上角可选关。</p><hr><div id="clue" hidden></div><div class="spaced"><button id="reveal" class="outline">给我一点提示</button><button id="continue" class="primary">继续</button></div></dialog>
+<dialog id="help"><div class="spaced"><h2>操作与提示</h2><button id="exit">返回游戏 ×</button></div><p>按 V 在面前召唤镜子。再按 V 重新摆放，X 收镜。按 Tab 在人物和镜子之间切换。</p><p>人物模式下，WASD 行走，Q / E 转动视角，T 一键回头。靠近物品按 F 拿放。走进镜面后，沿原路穿过镜面即可返回。</p><p>金色镜框表示正在控制镜子。WASD 按视角平移镜子，Q / E 左右转镜。再按 Tab 回到人物。两种模式都能用鼠标拖动视角，按住 Shift 微调。</p><p id="special"></p><p class="note">I 打开对话，回车发送，Esc 返回游戏。等回复时可以先关闭聊天继续玩。H 查看说明，P 重试本关，Esc 暂停。右上角可选关。</p><hr><div id="clue" hidden></div><div class="spaced"><button id="reveal" class="outline">给我一点提示</button><button id="continue" class="primary">继续</button></div></dialog>
 <dialog id="apiBox" aria-labelledby="apiTitle" aria-describedby="apiNote">
 <div class="spaced"><h2 id="apiTitle">使用个人 API</h2><button id="apiClose" aria-label="关闭设置">×</button></div>
 <p id="apiNote" class="note"></p>
@@ -184,8 +187,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -->
-<script src="https://mirror-of-orpheus.branchingparsnip1.chatgpt.site/playcanvas-2.14.0.min.js"></script>
-<script>if(!window.pc)document.write('<script src="https://cdn.jsdelivr.net/npm/playcanvas@2.14.0/build/playcanvas.min.js"><\/script>');</script>
+<script src="./playcanvas-2.14.0.1.js"></script>
 <script>
 'use strict';
 const get = id => document.getElementById(id);
@@ -403,12 +405,15 @@ function run() {
       box(frame,0,y,0,2*width+.22,.084,.12,trim);
       box(frame,0,y+(y<1?.044:-.044),0,width*2,.025,.14,edge,.44);
     }
+    const rim=frame.children.map(e=>[e.render,e.render.material]);
+    const glow=on=>{for(const [render,original] of rim)
+      render.material=on?material('#ffbd47',1.15):original};
     const pane=shape('plane',frame,0,1.47,0,width*2,1,2.79,edge);
     pane.setLocalEulerAngles(90,0,0);pane.render.material=glass;
     const backing=box(frame,0,1.47,0,width*2,2.79,.04,'#456373');
     for(const child of frame.children)child.render.layers=[apertureLayer.id];
     frame.enabled=false;
-    return {frame,pane,backing};
+    return {frame,pane,backing,glow};
   }
   const realMirror=mirrorFrame('Summoned mirror'), innerMirror=mirrorFrame('Mirror return');
   function makeSculpture(parent){
@@ -588,12 +593,10 @@ function run() {
   }
   const player=makeObserver(reality,'Player');
   const imagePlayer=makeObserver(counterpart,'Player image');
-  let stride=0,walk=0,wave=0;
+  let stride=0,walk=0;
   function posePlayers(dt=0,travel=0){
     if(travel>0)stride+=travel*4.22;
     walk+=((travel>.00001?1:0)-walk)*Math.min(1,dt*16);
-    wave=Math.max(0,wave-dt);
-    const waveWeight=Math.min(1,wave*4,(2.25-wave)*5);
     const look=facing();
     const local=inside?reflectVector(look.x,look.z):look;
     const angle=Math.atan2(-local.x,-local.z)*180/Math.PI;
@@ -608,10 +611,9 @@ function run() {
         const swing=limb.side*Math.sin(stride)*walk;
         limb.hip.setLocalEulerAngles(swing*29,0,0);
         limb.knee.setLocalEulerAngles(-Math.max(0,limb.side*Math.cos(stride))*32*walk,0,0);
-        const salute=limb.side===1?waveWeight:0;
         const lift=carry?55:-swing*24+4;
-        limb.shoulder.setLocalEulerAngles(lift*(1-salute),0,limb.side*6+salute*88);
-        limb.forearm.setLocalEulerAngles(carry?46:10,0,salute*(73+22*Math.sin(wave*12)));
+        limb.shoulder.setLocalEulerAngles(lift,0,limb.side*6);
+        limb.forearm.setLocalEulerAngles(carry?46:10,0,0);
       }
     }
     imagePlayer.body.enabled=!!mirror;
@@ -995,6 +997,15 @@ function run() {
 
 
           h.people=[lover(g,-1),lover(g,1)];
+          if(second){
+            h.stars=Array.from({length:12},()=>{
+              const star=group(g,0,0,0);
+              box(star,0,0,0,.021,.116,.022,'#ffdb73',1.8);
+              box(star,0,0,0,.086,.022,.021,'#fff5bc',1.6);
+              star.enabled=false;
+              return star;
+            });
+          }
           h.dust=Array.from({length:42},()=>ball(g,P(0,0,0),.049,shine,.41));
 
         }
@@ -1043,7 +1054,21 @@ function run() {
     copy.root.setLocalScale(original.root.getLocalScale());
     copy.root.setLocalRotation(original.root.getLocalRotation());
   }
+  let mirrorMode=false;
+  function setControl(on){
+    if(mirrorMode===on)return;
+    mirrorMode=on;
+    realMirror.glow(on);
+    release();
+  }
+  function switchControl(){
+    if(mirrorMode)return setControl(false);
+    if(inside)return notify('先从镜面走回现实。');
+    if(!mirror)return notify('按 V 先召唤镜子。');
+    if(!open&&!state.ready&&!state.finish&&!state.dead)setControl(true);
+  }
   function closeMirror(){
+    setControl(false);
     mirror=null;aim=false;counterpart.enabled=false;
     realMirror.frame.enabled=innerMirror.frame.enabled=reflectionCamera.camera.enabled=false;
     imagePlayer.body.enabled=false;syncImages();
@@ -1091,7 +1116,10 @@ function run() {
   function dropSpot(){
     const d=facing(),v=inside?reflectVector(d.x,d.z):d;
     const p=limit({x:x+v.x*.98,z:z+v.z*.98});
-    const base=sockets.find(q=>Math.hypot(q.x-p.x,q.z-p.z)<.93||distance(q)<1.436);
+    const base=sockets.find((q,i)=>{
+      const goldRing=stage===1&&i===0&&!inside;
+      return Math.hypot(q.x-p.x,q.z-p.z)<(goldRing?1.38:.93)||distance(q)<(goldRing?1.85:1.436);
+    });
     return base||p;
   }
   function drop(){
@@ -1100,16 +1128,17 @@ function run() {
     if(mirror && signed(p)<.3 && signed(atPlayer())>0)return notify('物件会卡在镜里，往后退一步。');
     if(itemOf().some(o=>o!==carry&&o.inner===inside&&o.root.enabled&&Math.hypot(o.x-p.x,o.z-p.z)<.83))return notify('这里放不下了。');
     place(carry,p,i===-1?.015:.578);carry=null;syncImages();tone(293,.21);
-    if(stage===1&&i===0&&!inside&&!correctClock(occupied(0)))notify('钟座没有响。短针要朝右，长针要笔直向上。',3400);
+    if(stage===1&&i===0&&!inside&&!correctClock(occupied(0)))notify('钟座没有响。让短针朝右，长针靠近正上方。',3400);
   }
-  function correctClock(o){return !!o && (o.copy?(43200-capturedSeconds%43200)%43200:seconds%43200)===10800}
+  function correctClock(o){
+    if(!o)return false;
+    const dial=o.copy?(43200-capturedSeconds%43200)%43200:seconds%43200;
+    return Math.abs(dial-10800)<=300;
+  }
   function tickClock(dt){
-    if(stage!==1||carry||open||state.ready||!keys.has('r'))return;
+    if(mirrorMode||stage!==1||carry||open||state.ready||!keys.has('r'))return;
     const o=nearItem();
-    if(!o){
-      if(mirror&&!inside&&Math.abs(signed(atPlayer()))<2.9)adjust(0,dt*.57);
-      return;
-    }
+    if(!o)return;
     if(o===clockImage&&!o.linked){
       clockPart+=dt*24;
       if(clockPart>=1){capturedSeconds=(capturedSeconds+Math.floor(clockPart))%43200;clockPart%=1;clockImage.face.draw(capturedSeconds,!inside,true)}
@@ -1149,7 +1178,7 @@ function run() {
     if(state.ready||open)return;
     state.ready=true;aim=false;release();
     if(!inside)closeMirror();
-    notify(text+' 去门前按住 F 转动门轮。',4100);
+    notify(text+' 去门前转动门轮。',4100);
     chord([392,493,587],.15);
   }
   function blocked(){
@@ -1158,7 +1187,7 @@ function run() {
   }
   function unlock(text){
     if(open)return;
-    open=true;aim=false;notify(text,2850);keys.delete('f');heldClick=false;
+    setControl(false);open=true;aim=false;notify(text,2850);keys.delete('f');heldClick=false;
     if(!inside&&stage!==2)closeMirror();
     chord(stage===1?[392,392,392]:[330,494,659],.28);
   }
@@ -1166,7 +1195,7 @@ function run() {
     const s=state,secondsNeeded=stage===2?6:2;
     const turning=stage===2?(['throw','loose','return','tied'].includes(s.mode)):s.ready;
     if(!open){
-      s.progress=doorNear()&&turning&&(keys.has('f')||heldClick)?Math.min(secondsNeeded,s.progress+dt):0;
+      s.progress=!mirrorMode&&doorNear()&&turning&&(keys.has('f')||heldClick)?Math.min(secondsNeeded,s.progress+dt):0;
       if(s.progress>0)meter('转动门轮　'+s.progress.toFixed(1)+' / '+secondsNeeded+' 秒',s.progress/secondsNeeded);
       if(s.progress>=secondsNeeded&&(stage!==2||s.mode==='tied'&&s.height>1.42&&Math.hypot(s.snake.x-.41,s.snake.z+3.12)>1.02))
         unlock('门轮转到底了。'+(stage===4?'从石像左侧走出去。':'门开了。'));
@@ -1212,7 +1241,7 @@ function run() {
   function nearHook(){return distance(hook)<1.72&&(!inside||signed(hook)>.03)}
   function straighten(){
     if(stage!==2||state.mode!=='feed')return;
-    if(inside){inside=false}x=0;z=-2.45;
+    setControl(false);if(inside){inside=false}x=0;z=-2.45;
     if(z>1.35||Math.abs(x)>3.7){x=0;z=-2.45}
     yaw=Math.PI;pitch=-.09;
     applyMirror({x:clamp(x,-1.4,1.4),z:Math.min(1.62,z+2.1),nx:0,nz:-1});
@@ -1236,12 +1265,12 @@ function run() {
         let err=connection(mirror);
         if(err)return notify(err+'。按 J 重新对准，绳头不会丢。',3700);
         s.mode='tied';s.grace=8;s.bite=0;tone(660,.24);
-        return notify('两端已挂好。按 B 回到镜前，挂好后仍可移动镜子，走出后按 ] 拉紧绳子。',5000);
+        return notify('两端已挂好。按 T 回头走出镜面，再按 Tab 移镜拉紧绳子。',5000);
       }
       if(!inside&&nearHook())return notify('第一端已经挂好。背对门召镜，带着绳头穿过去。G 可松手。');
       return notify(inside?'靠近镜中黄铜环。':'手里还剩一个绳头。');
     }
-    if(doorNear()&&['tied','throw','loose','return'].includes(s.mode))return notify(s.mode==='tied'&&s.height<=1.42?'苹果太低。按 ] 推远镜子，拉紧绳子。':'按住 F 转动门轮，需要六秒。');
+    if(doorNear()&&['tied','throw','loose','return'].includes(s.mode))return notify(s.mode==='tied'&&s.height<=1.42?'苹果太低。按 Tab 控制镜子，向远离门环的方向推，拉紧绳子。':'按住 F 转动门轮，需要六秒。');
     if(doorNear())return notify('蛇还守着门。靠近门轮上方的金环。');
     notify(s.mode==='rack'?'蛇还盘在门口。门正前方的石台上有一卷绳。':'趁蛇离开时，在门前按住 F。');
   }
@@ -1356,7 +1385,7 @@ function run() {
       }
     }
     if(mode==='return'&&at&&!open){
-      s.mode='rack';s.progress=0;s.failed=true;
+      setControl(false);s.mode='rack';s.progress=0;s.failed=true;
       notify('蛇很快就吃完了苹果，门轮复位。试着用金环把苹果吊到它够不到的高度。',5800);tone(91,.38);
     }
     rooms.forEach((h,i)=>{
@@ -1414,8 +1443,10 @@ function run() {
     const gap=s.visible?a.unit.distance(b.unit)*Math.min(a.depth,b.depth):9;
     s.gap=gap;
     if(!s.finish){
-      s.hold=gap<.108?s.hold+dt:0;
-      if(s.hold>=.88){
+      s.aligned=s.visible&&gap<(s.aligned?.235:.20);
+      s.hold=s.aligned?s.hold+dt:0;
+      if(s.hold>=.35){
+        setControl(false);
         s.finish=true;msgTime=0;release();
         chord([329.63,440,493.88,659.25],.27);
       }
@@ -1451,6 +1482,16 @@ function run() {
           });
         }
         if(v.mats)for(const m of v.mats){m.opacity=1-fade;m.update()}
+      });
+      h.stars?.forEach((star,i)=>{
+        star.enabled=!!s.aligned&&t<1.3;
+        if(!star.enabled)return;
+        const u=(time*1.32+i*.618)%1,angle=i*2.4+time*.46;
+        const radius=.11+.42*u;
+        star.setLocalPosition(-.22+radius*Math.cos(angle),1.57+radius*Math.sin(angle)+.24*u,-.5+.08*Math.sin(i));
+        const size=Math.sin(Math.PI*u)*(1.2-.35*(i%2))*Math.min(1,(1.3-t)*3);
+        star.setLocalScale(size,size,size);
+        star.setLocalEulerAngles(0,0,15*Math.sin(3*time+i));
       });
       h.dust.forEach((d,i)=>{
         const u=(t-1.32-(i%7)*.09)/1.57;
@@ -1524,12 +1565,12 @@ function run() {
     }else if(danger&&looking){
       s.stare+=dt;
       if(s.stare>.42){
-        s.stun=1.45;s.stare=0;aim=false;tone(77,.73);notify('目光相接，你化成了石头。',1600);
+        setControl(false);s.stun=1.45;s.stare=0;aim=false;tone(77,.73);notify('目光相接，你化成了石头。',1600);
       }
     }else{
       s.stare=0;
       if(danger&&b.hit&&!s.dead){
-        s.dead=true;s.after=0;chord([246,164,82],.12);notify('守门怪兽被自己的女神石化了。');
+        setControl(false);s.dead=true;s.after=0;chord([246,164,82],.12);notify('守门怪兽被自己的女神石化了。');
       }
     }
     if(s.dead)s.after+=dt;
@@ -1586,11 +1627,11 @@ function run() {
   }
   function summon(){
     if(inside)return notify('先从镜中返回现实');
-    if(stage===2 && state.mode==="tied")return notify('方向键推镜，或按 G 解绳后重新召唤');
+    if(stage===2 && state.mode==="tied")return notify('按 Tab 切换后推镜，或按 G 解绳后重新召唤');
     const dir=facing();
     for(let d=2.1;d>.45;d-=.05){
       const m={x:x+dir.x*d,z:z+dir.z*d,nx:-dir.x,nz:-dir.z};
-      if(fits(m)){if(stage===1)state.initialMirror={...m};applyMirror(m);tone(587,.28);return;}
+      if(fits(m)){setControl(false);if(stage===1)state.initialMirror={...m};applyMirror(m);tone(587,.28);return;}
     }
     notify('镜框会穿墙，换个方向或退后一步');
   }
@@ -1607,7 +1648,7 @@ function run() {
     if(stage===2 && state.mode==="tied" && connection(m))return notify(connection(m),850);
     applyMirror(m);
     if(training){
-      for(const k of drills)if(keys.has(k[0])&&((k[0].length===1&&rotation)||(k[0].length>1&&(dx||dz))))state.practice[k[0]]=true;
+      for(const [key] of drills)if(keys.has(key)&&('qe'.includes(key)?rotation:dx||dz))state.practice[key]=true;
     }
   }
   function dismiss(){
@@ -1616,12 +1657,6 @@ function run() {
     closeMirror();
   }
   function turn(){aim=false;yaw+=Math.PI;pitch=-.09}
-  function returnToFrame(){aim=false;
-    if(!inside)return;
-    x=mirror.x+mirror.nx*.69;z=mirror.z+mirror.nz*.69;
-    yaw=Math.atan2(mirror.nx,-mirror.nz);pitch=-.08;
-    notify('向前走，返回现实',1000);
-  }
   function slide(end){
     if(stage===2&&state.mode==='rack'&&distance(spool)>.66&&Math.hypot(end.x-spool.x,end.z-spool.z)<.67)return atPlayer();
     for(const [cx,cz,w,d] of solids){
@@ -1634,11 +1669,15 @@ function run() {
   function move(dt){
     let travel=0;
     const key=k=>Number(keys.has(k));
-    yaw+=(key('e')-key('q'))*dt*(keys.has('shift')?.68:aim?1.17:2.06);
+    if(!mirrorMode)yaw+=(key('e')-key('q'))*dt*(keys.has('shift')?.68:aim?1.17:2.06);
 
     const dir=facing();
     const right=key('d')-key('a'),forward=key('w')-key('s');
-    if((!training||state.practice.exited||mirror&&!nextDrill())&&(forward||right)){
+    if(mirrorMode){
+      const rotation=key('e')-key('q');
+      const v=dt*(keys.has('shift')?.34:1.67)/Math.max(1,Math.hypot(forward,right));
+      if(rotation||right||forward)adjust(0,rotation*dt*(keys.has('shift')?.136:.57),v*(dir.x*forward-dir.z*right),v*(dir.z*forward+dir.x*right));
+    }else if((!training||state.practice.exited||mirror&&!nextDrill())&&(forward||right)){
       const speed=dt*(keys.has("shift")?1.04:aim?1.65:3.25)/Math.hypot(right,forward);
       const dx=(dir.x*forward-dir.z*right)*speed,dz=(dir.z*forward+dir.x*right)*speed;
       const step=inside?reflectVector(dx,dz):{x:dx,z:dz};
@@ -1672,27 +1711,19 @@ function run() {
       travel=Math.hypot(x-end.x,z-end.z);
       x=end.x;z=end.z;
     }
-    const push=key(']')-key('['),rotation=key('c')-key('z');
-    const side=key('arrowright')-key('arrowleft'),depth=key('arrowup')-key('arrowdown');
-    if(!open&&!state.finish&&!state.dead&&(push||rotation||side||depth)){
-      const v=dt*(keys.has('shift')?.34:1.67)/Math.max(1,Math.hypot(side,depth,push));
-      if(!mirror)notify('按 M 召唤，再用方向键推镜。',750);
-      else if(inside)notify('从镜中回到现实后才能推镜。',750);
-      else adjust(push*v,rotation*dt*(keys.has('shift')?.136:.57),v*(dir.x*depth-dir.z*side),v*(dir.z*depth+dir.x*side));
-    }
     tickClock(dt);posePlayers(dt,travel);updateCarry();syncImages();
   }
 
   const names=['双生像','三点整','蛇与苹果','一步之遥','美杜莎'];
   const goals=['打开大门','调整时钟至三点','引导蛇的欲望','让俄尔普斯和欧律狄特再次牵手','越过守门怪兽，离开冥界'];
   const tips=[
-    ['靠近橙色雕塑按 F。靠近任一空台再按 F。另一座空台也需要一尊。','站在两台之间偏前，背对雕塑，按 M。走入镜面，在镜中取下雕塑。','按 B 后向前走出，按 X 收镜，把带出的雕塑放在另一座台上。'],
+    ['靠近橙色雕塑按 F。靠近任一空台再按 F。另一座空台也需要一尊。','站在两台之间偏前，背对雕塑，按 V。走入镜面，在镜中取下雕塑。','按 T 回头，再从镜面走出，按 X 收镜，把带出的雕塑放在另一座台上。'],
     ['靠近外钟可拨动秒针。要是短针对着另一边就好了。','背对右台召镜，看看镜中短针指向哪边。两只钟可用 U 重新上弦。','带出镜中钟，放到左侧金环内。若原件占着金环，先搬走原件。'],
-    ['蛇回来得太快了。想让它一直惦记苹果，就得让它够不着。门上有个黄铜环。','拿绳后到门边按 F。背对挂钩，在中线上召镜，让两个挂钩相距不到 11 米。拿着绳头穿镜。','走到镜中门前按 F，按 B 再向前走出。按住 ] 推到绳子绷直。走到现实门前按住 F 六秒。'],
-    ['俄尔普斯和欧律狄特再也不能靠近彼此了。换个角度看他们的手。','回到本关起点，按 T 转身、M 召镜、R 观察。让两只手都在镜框里。','在起点按 Z 让两只手靠近。按住 Shift 微调，看到手指弯曲时停一下。掌心重合后停一下。'],
-    ['她睁眼时，正面盯着她会被石化。盯着倒影就安全了。','重试本关后，在起点按 T、M、R。找到金线撞上镜面的地方，旋转镜子改变去向。','从初始镜位按 C 转镜，反射线命中独眼怪兽时会变成薄荷绿。保持角度，等她睁眼。']
+    ['蛇回来得太快了。想让它一直惦记苹果，就得让它够不着。门上有个黄铜环。','拿绳后到门边按 F。背对挂钩，在中线上召镜，让两个挂钩相距不到 11 米。拿着绳头穿镜。','走到镜中门前按 F，按 T 回头，沿原路走出。再按 T 面向镜子，Tab 切换后按 W 推到绳子绷直，Tab 切回人物。走到现实门前按住 F 六秒。'],
+    ['俄尔普斯和欧律狄特再也不能靠近彼此了。换个角度看他们的手。','回到本关起点，按 T 回头、V 召镜、R 观察。让两只手都在镜框里。','按 Tab 控制镜子，按 Q 让两只手靠近。掌心亮起星点时稍停一下。'],
+    ['她睁眼时，正面盯着她会被石化。盯着倒影就安全了。','重试本关后，在起点按 T、V、R。找到金线撞上镜面的地方，旋转镜子改变去向。','按 Tab 控制镜子，从初始镜位按 E 转镜，反射线命中独眼怪兽时会变成薄荷绿。保持角度，等她睁眼。']
   ];
-  const specials=['V 举起右手，观察红色袖标。每件原物的倒影只能取出一次。','靠近钟按住 R 拨秒针。离开钟，在镜前按住 R 转镜。U 复原时钟，并在空间允许时恢复初始镜位。','拿到绳后 G 抛出，挂了一端时 G 松手，两端挂好后仍能移动镜子。斜放时若绳子卡在镜框，按 J 重新对准。门轮需要连续转动六秒。','点击俄尔普斯或按 G 聆听。靠近石座按 F 尝试推动。按 R 观察，让镜中的两只手重合，短暂停留。按住 Shift 微调镜面。','R 切换观察视角。金线预告目光的路径，睁眼时会变红。按住 Shift 微调镜面。'];
+  const specials=['每件原物的倒影只能取出一次。','靠近钟按住 R 拨秒针。按 Tab 切换后用 Q / E 转镜。U 复原时钟，并在空间允许时恢复初始镜位。','拿到绳后 G 抛出，挂了一端时 G 松手，两端挂好后仍能移动镜子。斜放时若绳子卡在镜框，按 J 重新对准。门轮需要连续转动六秒。','点击俄尔普斯或按 G 聆听。靠近石座按 F 尝试推动。按 R 观察，让镜中的两只手重合，短暂停留。按住 Shift 微调镜面。','R 切换观察视角。金线预告目光的路径，睁眼时会变红。按住 Shift 微调镜面。'];
   const scripts=[
     ['检测到两个底座。建议依次把雕塑放上去，确保每个底座都使用过。','我一拿起来，第一个就弹回去了。','很抱歉。我把“同时放着”理解成了“都放过”。','那还有别的办法吗？','抱歉。请再准备一尊完全一样的雕塑。'],
     ['你可以拨动秒针。每转一圈，分针就会前进一格。坚持下去，总能到三点。','你算过要拨多少圈吗？','抱歉，还需要三百六十圈。我可以陪你计数。','你觉得我有这么多时间？','抱歉。为了节约时间，我将不再逐圈播报。'],
@@ -1777,8 +1808,18 @@ function run() {
     if(!model||!key||!/^[\x21-\x7e]+$/.test(key))return invalid('请检查模型名称和密钥，密钥中不能有空格。');
     changeProvider({url,key,model});
   };
+  async function readDialogue(){
+    if(location.protocol==='file:')return '';
+    try{
+      const res=await fetch('./SKILL.md',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(1800)});
+      if(!res.ok)return '';
+      const data=(await res.text()).trim();
+      if(data&&!data.startsWith('<')&&data.length<=16000)return data;
+    }catch{}
+    return '';
+  }
   async function directChat(config,text,past,signal){
-    const context='你是编辑部指派给编辑的 AI 助手，帮忙把希腊神话小说改成幸福结局。编辑进入书里，扮演一位来冥界寻找救赎的俄尔普斯派信徒。你只读得到稿件简报，看不见现场，也不知道自己有实体。像赶稿的同事一样用一两句中文回应，不主动给出完整解法，不虚构按键。当前关卡《'+names[stage]+'》，目标是'+goals[stage]+'。'+
+    const context=(await readDialogue()||'你是编辑部指派给编辑的 AI 助手，帮忙把希腊神话小说改成幸福结局。编辑进入书里，扮演一位来冥界寻找救赎的俄尔普斯派信徒。你只读得到稿件简报，看不见现场，也不知道自己有实体。像赶稿的同事一样用一两句中文回应，不主动给出完整解法，不虚构按键。')+'\n当前关卡《'+names[stage]+'》，目标是'+goals[stage]+'。'+
       ['只有一尊雕塑和两座底座。','左侧金环需要三点的时钟。','蛇在守门，门轮要转六秒。'+(state.failed?'蛇刚才很快吞掉了苹果。':''),'俄尔普斯与欧律狄特的手差一点就能碰到。'+(state.tried?'雕像推不动。':''),'美杜莎坐在房间一侧，独眼怪兽挡在门前。'][stage]+
       (open?'门已开。':state.ready?'任务已完成，去门前按住 F 两秒。':'门还关着。');
     const body={model:config.model,messages:[{role:'system',content:context},...past,{role:'user',content:text}],stream:false,max_tokens:240};
@@ -1812,7 +1853,7 @@ function run() {
     if(!log.children.length)bubble(stage===0?'您好，您也进到手稿里了吗？我还在。您面前有什么？':'您好，我还在。稿子读到哪里了？');
     get('starter').hidden=!!thread.length;
     setText('starter',['一尊雕塑，两座底座，怎么办？','怎么把时钟调到三点？','蛇守着门，怎么办？','这两个人是谁？','怎么安全离开这里？'][stage]);
-    setText('leave',stage===0&&!state.called?'返回游戏，按 T 转身、M 召镜':'回到游戏');
+    setText('leave',stage===0&&!state.called?'返回游戏，按 T 回头、V 召镜':'回到游戏');
     log.scrollTop=log.scrollHeight;input.focus();updateApi();if(deferredLimit){const info=deferredLimit;deferredLimit=null;if(info.until>Date.now())showLimit(info)}
   }
   function backup(t){
@@ -1829,7 +1870,7 @@ function run() {
     thread.push({role:'user',content:text});bubble(text,true);input.value='';
     const line=bubble('正在回复……');get('starter').hidden=true;
     get('send').disabled=true;setText('send','等待中');
-    state.asked=true;tutorial();const timer=setTimeout(()=>ctrl.abort(),27000);
+    state.asked=true;tutorial();const timer=setTimeout(()=>ctrl.abort(),personal?27000:8500);
     let result,prefix='',notice=null;
     const config=personal;
     get('apiSettings').disabled=true;
@@ -1868,26 +1909,27 @@ function run() {
   get('chatForm').onsubmit=e=>{e.preventDefault();submit(input.value.trim())};
   get('starter').onclick=()=>{submit(get('starter').textContent);input.focus()};
   get('leave').onclick=hideChat;
-  const drills=[['arrowup','↑ 前推'],['arrowdown','↓ 拉近'],['arrowleft','← 左移'],['arrowright','→ 右移'],['z','Z 左转'],['c','C 右转']];
+  const drills=[['w','W 前推'],['s','S 拉近'],['a','A 左移'],['d','D 右移'],['q','Q 左转'],['e','E 右转']];
   function nextDrill(){return drills.find(([k])=>!state.practice[k])}
   function practiceStep(){
     const p=state.practice;
-    if(inside)return ['04　走出镜子',facing().x*mirror.nx+facing().z*mirror.nz>.75?'按 W 穿回现实':'按 T 转身，按 W 穿回现实','找不到镜面时，按 B 回到镜前，再按 W 走出。'];
-    if(p.exited)return ['05　寻找提示','按 H 打开「操作与提示」','卡住时，点里面的「给我一点提示」。'];
-    if(!mirror)return ['01　召唤镜子',facing().z<.4?'按 T 背对雕塑，再按 M 召唤镜子':'按 M 召唤镜子','同一个 AI 助手可以化成镜子，也能按 I 聊天。'];
+    if(inside)return ['06　走出镜子',facing().x*mirror.nx+facing().z*mirror.nz>.75?'按 W 穿回现实':'按 T 回头，按 W 穿回现实','对准来时的镜面，走回去。'];
+    if(p.exited)return ['07　寻找提示','按 H 打开「操作与提示」','卡住时，点里面的「给我一点提示」。'];
+    if(!mirror)return ['01　召唤镜子',facing().z<.4?'按 T 回头，再按 V 召唤镜子':'按 V 召唤镜子','按 I 能和助手聊天，按 V 能让它化作镜子。'];
     const next=nextDrill();
+    if(next&&!mirrorMode)return ['02　切换控制','按 Tab 控制镜子','镜框亮起金光时，人物会留在原地。'];
     if(next){
-      const rotate=next[0].length===1;
+      const rotate='qe'.includes(next[0]);
       const group=rotate?drills.slice(4):drills.slice(0,4);
-      return [rotate?'02　旋转镜面':'02　移动镜子','轻按 '+next[1]+'镜子',group.map(([k,desc])=>(p[k]?'✓ ':'○ ')+desc).join('　')];
+      return [rotate?'03　旋转镜面':'03　移动镜子','轻按 '+next[1]+'镜子',group.map(([k,desc])=>(p[k]?'✓ ':'○ ')+desc).join('　')];
     }
-    return ['03　走入镜子','面向镜面，按 W 走进镜中','Q / E 或拖动鼠标转向。镜子偏了可按 M 重新召唤。'];
+    if(mirrorMode)return ['04　切回人物','再按 Tab 控制人物','镜框恢复蓝色后，WASD 就能走动了。'];
+    return ['05　走入镜子','面向镜面，按 W 走进镜中','Q / E 或拖动鼠标转向。镜子偏了可按 V 重新召唤。'];
   }
-  function lessonText(){return practiceStep()[1]}
   function tutorial(){
     const show=training&&stage===0&&!open&&!onDesk;
     get('lesson').hidden=!show||!panel.hidden;
-    get('hint').hidden=show;
+    get('hint').hidden=show||!!inScene();
     get('summon').classList.toggle('active',show&&!mirror&&panel.hidden);
     get('manual').classList.toggle('active',show&&!!state.practice.exited&&panel.hidden);
     if(!show)return;
@@ -1903,19 +1945,30 @@ function run() {
     if(a.z>0&&size>2&&Math.abs(e.clientX-bounds.left-a.x)<size*.59&&Math.abs(e.clientY-bounds.top-a.y)<size*1.1)listen();
   }
   function tipText(){
-    if(!open&&state.ready)return doorNear()?'按住 F 两秒，转动门轮':'任务已完成　·　到门前按住 F 两秒';
+    if(mirrorMode){
+      if(stage===2&&state.mode==='tied'){
+        if(state.height>1.42)return '绳子已拉紧　·　Tab 切回人物';
+        const dir=facing(),d=dir.x*mirror.nx+dir.z*mirror.nz;
+        const key=Math.abs(d)>.7?(d<0?'W':'S'):(-dir.z*mirror.nx+dir.x*mirror.nz<0?'D':'A');
+        return '按住 '+key+' 把镜子推离门环';
+      }
+      if(stage===1)return 'Shift 微调　·　U 复原';
+      if(stage>=3)return (aim?'R 退出观察':'R 观察')+'　·　Shift 微调';
+      return '按住 Shift 微调';
+    }
+    if(!open&&state.ready)return doorNear()?'按住 F 两秒，转动门轮':'任务已完成　·　走到门前';
     if(training)return '';
     if(!open&&stage!==2&&doorNear()&&!carry&&Math.abs(x)<.98)return blocked();
     if(open&&stage===4)return '从石像左边走出去';
-    if(open)return doorNear()?'F　穿过门扉':'走到打开的门前，按 F 继续';
+    if(open)return doorNear()?'F　穿过门扉':'走到打开的门前';
 
-    if(carry)return inside?'F 放下　·　B 回到镜前，再走出去':slot(dropSpot())>=0?'F　放到圆台上':'F 放下　·　靠近圆台可以摆上去';
+    if(carry)return inside?'F 放下　·　拿着物品穿回镜面可带出':slot(dropSpot())>=0?'F　放到圆台上':'F 放下　·　靠近圆台可以摆上去';
     if(stage<2){
       const o=nearItem();
       if(o)return 'F　拿起'+(o.copy?'镜中':'')+o.kind+(stage===1?'　·　按住 R 拨秒针　·　U 复原':'');
-      if(stage===1&&mirror&&!inside&&Math.abs(signed(atPlayer()))<2.9)return '按住 R 转镜　·　U 复原　·　走入镜面';
-      if(inside&&!itemOf().some(o=>o.root.enabled&&o.inner))return '这里没有可取的倒影。按 B 回镜前，穿出后换个镜位。';
-      if(inside)return '靠近镜中的'+(stage===0?'雕塑':'时钟')+'按 F　·　B 回到镜前';
+      if(stage===1&&mirror&&!inside&&Math.abs(signed(atPlayer()))<2.9)return 'Tab 切换后用 Q / E 转镜　·　U 复原';
+      if(inside&&!itemOf().some(o=>o.root.enabled&&o.inner))return '这里没有可取的倒影。走出后换个镜位。';
+      if(inside)return '靠近镜中的'+(stage===0?'雕塑':'时钟')+ '，从镜面走回现实';
     }
     if(stage===2){
       const m=state.mode;
@@ -1925,34 +1978,34 @@ function run() {
         if(mirror&&connection(mirror))return connection(mirror)+'　·　J 自动对准　·　G 松手';
         if(inside&&nearHook())return 'F　挂上另一端';
         if(inside)return state.left<.35?'绳子放尽了　·　J 重新对准':'走到镜中的金环前　·　J 重新对准　·　G 松手';
-        return mirror?'握着绳头走入镜中　·　J 对准　·　G 松手':'握住另一端　·　M 召镜　·　G 松手';
+        return mirror?'握着绳头走入镜中　·　J 对准　·　G 松手':'握住另一端　·　V 召镜　·　G 松手';
       }
       if(m==='tied'){
-        if(inside)return '按 B，再按 W 走出镜面。绳子系好后仍可推镜。';
-        if(state.height<=1.42)return '苹果仍然太低　·　按住 ] 推远镜子，或用方向键移动镜子';
+        if(inside)return '沿原路走出镜面后仍可推镜';
+        if(state.height<=1.42)return '苹果仍然太低　·　按 Tab 移镜拉紧绳子';
       }
-      return doorNear()?'按住 F　持续转动门轮':'回到门边按住 F 转动门轮';
+      return doorNear()?'按住 F　持续转动门轮':'回到门边转动门轮';
     }
     if(stage>=3){
-      if(inside)return 'B 回到镜前，向前走回现实';
+      if(inside)return '从镜面走回现实';
       if(state.finish||state.dead)return stage===3?'他们握住了彼此的手。':'守门怪兽一动不动。';
-      if(stage===3&&nearLover()&&!state.tried&&!aim)return 'F 推动雕像　·　M 召唤镜子';
-      if(stage===4&&state.look)return 'T 转身　·　不要直视她睁开的眼睛';
-      if(mirror)return (aim?'R 退出观察':'R 观察')+'　·　方向键推镜　·　Z / C 转镜　·　Shift 微调';
+      if(stage===3&&nearLover()&&!state.tried&&!aim&&!mirror)return 'F 推动雕像　·　V 召唤镜子';
+      if(stage===4&&state.look)return 'T 回头　·　不要直视她睁开的眼睛';
+      if(mirror)return aim?'R 退出观察':'R 观察镜中景象';
     }
-    if(!mirror)return stage===0&&!occupied(0)&&!occupied(1)?'WASD 移动　·　靠近雕塑按 F　·　Q / E 或拖动转向':'背对想照的景物　·　T 转身　·　M 召镜';
-    if(signed(atPlayer())<0)return '这是镜背，绕到正面或按 M 重新召唤';
-    return '走进镜面　·　方向键推镜　·　X 收镜';
+    if(!mirror)return stage===0&&!occupied(0)&&!occupied(1)?'靠近橙色雕塑':'背对想照的景物，按 V 召镜';
+    if(signed(atPlayer())<0)return '这是镜背，绕到正面或按 V 重新召唤';
+    return Math.abs(signed(atPlayer()))<2.9?'走进镜面　·　X 收镜':'';
   }
   function progressText(){
     if(open)return '门锁已开启';
-    if(state.ready)return '去门前按住 F 两秒，转动门轮';
+    if(state.ready)return '前往出口，转动门轮';
     const s=state;
     if(stage===0&&!occupied(0)&&!occupied(1)&&!inside)return '让两座圆台同时托住雕塑';
 
     if(stage===0&&inside)return '从镜中取出的物件可以带走';
     if(stage===0)return [occupied(0)?'左台已亮':'左台空置',occupied(1)?'右台已亮':'右台空置'].join('　·　');
-    if(stage===1)return '左侧金环　·　钟旁 R 拨针，镜前 R 转镜，U 复原';
+    if(stage===1)return '让指向三点的钟落在左侧金环中';
     if(stage===2){
       if(s.failed&&s.mode==='rack')return '蛇吃得太快了。试试把苹果挂高，让它够不着。';
       if(!mirror||!['tied','feed'].includes(s.mode))return '绳长 11 米　·　开门需要 6 秒';
@@ -1960,7 +2013,7 @@ function run() {
       if(connection(mirror))return '绳长 11 米　·　'+connection(mirror);
       return '两钩相距 '+d.toFixed(2)+' / 11 米'+(s.mode==='tied'?(s.height>1.42?'　·　蛇够不到了':'　·　苹果太低'):'');
     }
-    if(stage===3)return s.finish?'':s.visible?(s.gap<.108?'保持视角……':'两只手都在镜中'):mirror?'让两只手都映在镜中':s.tried?'石座纹丝不动。':'“我只想再握一次她的手。”';
+    if(stage===3)return s.finish?'':s.visible?(s.aligned?'掌心相合，停一下……':'两只手都在镜中'):mirror?'让两只手都映在镜中':s.tried?'石座纹丝不动。':'“我只想再握一次她的手。”';
     return s.dead?'守门怪兽已石化':s.aimed?'目光已对准守门怪兽':s.beam?.bounce?'目光已经折返':'她的目光沿金线而来';
   }
   function refresh(){
@@ -1971,9 +2024,19 @@ function run() {
     get('message').hidden=msgTime<=0;setText('message',msg);
     get('barbox').hidden=!barLabel;setText('bartext',barLabel);get('fill').style.width=100*barValue+'%';
     tutorial();get('hear').hidden=stage!==3||inside||!!state.finish;
-    get('summon').disabled=inside||open||!!state.finish||!!state.dead;get('back').disabled=!inside;get('specific').disabled=open;
-    setText('summon',mirror?'重新召唤 · M':'召唤 · M');
-    setText('specific',['挥手 · V','上弦 · U',m==='tied'?'解绳 · G':m==='feed'?'松手 · G':'抛出 · G',aim?'退出观察 · R':'观察 · R',aim?'退出观察 · R':'观察 · R'][stage]);
+    const locked=inside||open||!!state.ready||!!state.finish||!!state.dead;
+    get('summon').disabled=locked||training&&mirrorMode;
+    setText('summon',mirror?'重新召唤 · V':'召唤 · V');
+    const canAct=!training&&!mirrorMode&&!inScene()&&/\bF\b/.test(hint.textContent);
+    get('action').hidden=!canAct;
+    get('turn').hidden=mirrorMode;
+    get('switchMode').hidden=!mirror||locked;
+    get('switchMode').classList.toggle('active',mirrorMode);
+    get('controlTag').classList.toggle('active',mirrorMode);
+    setText('controlTag',mirrorMode?'镜子':'人物');
+    setText('moveKey',mirrorMode?'移动镜子':'行走');
+    setText('rotateKey',mirrorMode?'旋转镜面':'转视角');
+    setText('switchMode',mirrorMode?'Tab　切回人物':'Tab　控制镜子');
   }
   const menu=get('menu'),help=get('help');
   function release(){keys.clear();heldClick=false;drag=null}
@@ -2153,7 +2216,7 @@ function run() {
     get('begin').onclick=()=>load(-1);
   }
   function load(n,skipIntro=false){
-    stopIntro();++epoch;clearTalk();pause();training=n===0;
+    setControl(false);stopIntro();++epoch;clearTalk();pause();training=n===0;
     if(menu.open)menu.close();if(help.open)help.close();if(verse.open)verse.close();
     stage=n;onDesk=n<0||n>4||!skipIntro;
     get('desk').hidden=!onDesk;get('hud').hidden=onDesk;
@@ -2166,7 +2229,7 @@ function run() {
     }
     get('screen').innerHTML='';
     state={practice:{},mode:'rack',progress:0,snake:{x:.41,z:-3.12},cycle:0,stun:0,stare:0,after:0,step:0,hold:0};
-    msgTime=clue=time=slideUp=walk=wave=stride=0;
+    msgTime=clue=time=slideUp=walk=stride=0;
     open=inside=aim=false;carry=null;x=n===0?-.94:0;z=[1.32,1.20,.55,.86,.42][n];yaw=0;pitch=-.105;
     closeMirror();resetItems();loadHall(n);
     solids=[[0,-4.18,1.44,.68]];
@@ -2192,7 +2255,6 @@ function run() {
     if(onDesk)return;
     renderDoor(dt);refresh();
   }
-  function waveHand(){if(!carry)wave=2.25}
   function hot(k){
     if(onDesk){if(k==='enter'||k==='f'||k===' '){const next=get('begin')||get('fast');if(next&&!next.hidden)next.click()}return}
     if(k==='h'||k==='escape')return manual();
@@ -2201,24 +2263,24 @@ function run() {
     if(k==='g'&&stage===3)return listen();
     if(state.stun||inScene())return;
     if(k==='i')return talk();
+    if(k==='tab')return switchControl();
+    if(mirrorMode&&drills.some(([key])=>k===key)){
+      const dir=facing(),step=keys.has('shift')?.012:.054;
+      const a=step*((k==='w')-(k==='s')),b=step*((k==='d')-(k==='a'));
+      adjust(0,(keys.has('shift')?.004:.018)*((k==='e')-(k==='q')),dir.x*a-dir.z*b,dir.z*a+dir.x*b);return;
+    }
     if(k==='q'||k==='e'){yaw+=(k==='e'?1:-1)*(keys.has('shift')?.01:.032);return}
-    if(k==='f')return interact();
-    if(k==='v')return waveHand();
-    if(k==='b')return returnToFrame();
+    if(k==='f')return mirrorMode?notify('按 Tab 切回人物再交互。',1100):interact();
     if(k==='t')return turn();
     if(open||state.finish||state.dead)return;
-    if(training&&mirror&&!inside&&drills.some(([key])=>k===key)){
-      const dir=facing(),a=.084*((k==='arrowup')-(k==='arrowdown')),b=.084*((k==='arrowright')-(k==='arrowleft'));
-      adjust(0,.045*((k==='c')-(k==='z')),dir.x*a-dir.z*b,dir.z*a+dir.x*b);return;
-    }
-    if(k==='m')summon();
-    if(k==='x')dismiss();
+    if(k==='v'&&!state.ready){if(training&&mirrorMode)return notify('先按 Tab 切回人物。');summon()}
+    if(k==='x'&&!(training&&mirrorMode))dismiss();
     if(k==='g'&&stage===2)toss();
     if(k==='j'&&stage===2)straighten();
     if(k==='u'&&stage===1)rewind();
     if(k==='r'&&stage>=3)toggleAim();
   }
-  const actions={chap:pick,manual,ask:()=>hot('i'),summon:()=>hot('m'),reset:()=>load(stage),specific:()=>hot(['v','u','g','r','r'][stage]),back:()=>hot('b'),turn:()=>hot('t'),close:hideChat,exit:()=>help.close(),continue:()=>help.close(),resume:()=>menu.close(),reveal:()=>{
+  const actions={chap:pick,manual,ask:()=>hot('i'),summon:()=>hot('v'),reset:()=>load(stage),switchMode:()=>hot('tab'),turn:()=>hot('t'),close:hideChat,exit:()=>help.close(),continue:()=>help.close(),resume:()=>menu.close(),reveal:()=>{
     setText('clue',tips[stage][clue]);get('clue').hidden=false;clue=(clue+1)%3;
     setText('reveal',clue?'再看一条提示':'从头看提示');
   },sound:()=>{sound=!sound;setText('sound','声音 '+(sound?'开':'关'));wake();tone(494)}};
@@ -2238,7 +2300,8 @@ function run() {
     if(e.key===' '&&document.activeElement?.tagName==='BUTTON')return;
     if(onDesk&&e.key===' ')e.preventDefault();
     if(e.key==='Enter'&&document.activeElement?.tagName==='BUTTON')return;
-    const k=keyName(e);if(k.startsWith('arrow')||k==='escape'||k==='enter')e.preventDefault();
+    const k=keyName(e);if(k==='tab'&&!onDesk||k==='escape'||k==='enter')e.preventDefault();
+    if(k==='tab'&&onDesk||e.repeat&&!keys.has(k))return;
     keys.add(k);
     if(!e.repeat){if(e.isTrusted)wake();hot(k)}
   });
@@ -2263,20 +2326,22 @@ function run() {
     drag={x:e.clientX,y:e.clientY};
   });
   canvas.addEventListener('lostpointercapture',()=>drag=null);
-  canvas.addEventListener('wheel',e=>{
-    e.preventDefault();
-    if(panel.hidden&&mirror&&!inside&&!state.stun&&!open&&!state.dead&&!inScene())adjust(clamp(-e.deltaY*.0016,-.19,.19),0);
-  },{passive:false});
   load(-1);
   app.on('update',dt=>tick(Math.min(.1,dt)));
 
   app.start();
 }
-try { run(); }
+async function startGame(){
+try {
+  if(window.gameRuntime)await window.gameRuntime;
+  run();
+}
 catch(error) {
   console.error(error);
-  get('desk').hidden=false;get('screen').textContent='3D 画面启动失败。请下载文件，用已启用硬件加速的 Chrome 或 Edge 打开。';
+  get('desk').hidden=false;get('screen').textContent='3D 画面启动失败。请确认引擎文件与网页在同一目录，并使用启用硬件加速的新版浏览器。';
   hint.hidden=false;
   hint.textContent='3D 画面启动失败，请用支持 WebGL 2 的桌面浏览器打开。';
 }
+}
+startGame();
 </script></body></html>
