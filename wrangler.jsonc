@@ -1,0 +1,14 @@
+{
+  "name": "mirror-of-orpheus",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mirror-of-orpheus-quota",
+      "database_id": "28748f0e-ae79-48ba-854e-39c8dac43e91"
+    }
+  ]
+}
